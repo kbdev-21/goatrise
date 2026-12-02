@@ -38,6 +38,11 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/components/ui/combobox.tsx";
+import {
+  DELIVERY_STATUS_OPTIONS,
+  ORDER_STATUS_OPTIONS,
+  PAYMENT_STATUS_OPTIONS,
+} from "./order-status-options.ts";
 
 const PAYMENT_METHOD_OPTIONS: { label: string; value: OrderPaymentMethod }[] = [
   { label: "COD", value: "COD" },
@@ -45,25 +50,6 @@ const PAYMENT_METHOD_OPTIONS: { label: string; value: OrderPaymentMethod }[] = [
   { label: "MoMo", value: "MOMO" },
   { label: "VNPAY", value: "VNPAY" },
   { label: "Stripe", value: "STRIPE" },
-];
-
-const PAYMENT_STATUS_OPTIONS: { label: string; value: OrderPaymentStatus }[] = [
-  { label: "Unpaid", value: "UNPAID" },
-  { label: "Paid", value: "PAID" },
-  { label: "Refunded", value: "REFUNDED" },
-];
-
-const DELIVERY_STATUS_OPTIONS: { label: string; value: OrderDeliveryStatus }[] = [
-  { label: "Pending", value: "PENDING" },
-  { label: "Shipping", value: "SHIPPING" },
-  { label: "Delivered", value: "DELIVERED" },
-  { label: "Returned", value: "RETURNED" },
-];
-
-const STATUS_OPTIONS: { label: string; value: OrderStatus }[] = [
-  { label: "Pending", value: "PENDING" },
-  { label: "Confirmed", value: "CONFIRMED" },
-  { label: "Cancelled", value: "CANCELLED" },
 ];
 
 const CHANNEL_OPTIONS: { label: string; value: SalesChannel }[] = [
@@ -495,7 +481,7 @@ export default function OrderInfoForm({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {STATUS_OPTIONS.map((opt) => (
+                  {ORDER_STATUS_OPTIONS.map((opt) => (
                     <SelectItem key={opt.value} value={opt.value}>
                       {opt.label}
                     </SelectItem>

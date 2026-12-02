@@ -28,6 +28,8 @@ import { SalesChannelBadge } from "@/components/shared/sales-channel-badge.tsx";
 import { OrderStatusBadge } from "@/components/shared/order-status-badge.tsx";
 import { OrderPaymentStatusBadge } from "@/components/shared/order-payment-status-badge.tsx";
 import { OrderDeliveryStatusBadge } from "@/components/shared/order-delivery-status-badge.tsx";
+import { ORDER_STATUS_OPTIONS } from "./order-status-options.ts";
+import { OrderStatusDialog } from "./OrderStatusDialog.tsx";
 
 const PAGE_SIZE = 20;
 const CHANNEL_ALL = "ALL";
@@ -41,12 +43,6 @@ const CHANNEL_OPTIONS: { label: string; value: SalesChannel }[] = [
   { label: "Shopee", value: "SHOPEE" },
   { label: "Referral", value: "REFERRAL" },
   { label: "Other", value: "OTHER" },
-];
-
-const STATUS_OPTIONS: { label: string; value: OrderStatus }[] = [
-  { label: "Pending", value: "PENDING" },
-  { label: "Confirmed", value: "CONFIRMED" },
-  { label: "Cancelled", value: "CANCELLED" },
 ];
 
 const SORT_OPTIONS: { label: string; value: string }[] = [
@@ -158,7 +154,7 @@ export default function OrdersPage() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value={STATUS_ALL}>All statuses</SelectItem>
-            {STATUS_OPTIONS.map((opt) => (
+            {ORDER_STATUS_OPTIONS.map((opt) => (
               <SelectItem key={opt.value} value={opt.value}>
                 {opt.label}
               </SelectItem>
@@ -307,15 +303,18 @@ export default function OrdersPage() {
                       {new Date(order.createdAt).toLocaleString("en-GB")}
                     </TableCell>
                     <TableCell>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label="View order"
-                        title="View order"
-                        onClick={() => navigate(`/orders/${order.id}`)}
-                      >
-                        <Eye className="size-4" />
-                      </Button>
+                      <div className="flex items-center gap-1">
+                        <OrderStatusDialog order={order} />
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          aria-label="View order"
+                          title="View order"
+                          onClick={() => navigate(`/orders/${order.id}`)}
+                        >
+                          <Eye className="size-4" />
+                        </Button>
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))
