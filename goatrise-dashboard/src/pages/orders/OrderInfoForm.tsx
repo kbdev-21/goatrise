@@ -76,7 +76,7 @@ export type OrderLineFormValue = {
   attributeValues: ItemAttributeValues;
 };
 
-export type OrderInfoFormValue = {
+export type OrderInfoFormValue = {  
   customerName: string;
   customerPhoneNum: string;
   customerEmail: string;

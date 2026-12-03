@@ -32,7 +32,7 @@ export async function getOrderById(db: DbExec, id: string): Promise<Order> {
 }
 
 export async function findOrders(db: DbExec, query: FindOrdersQuery): Promise<Order[]> {
-  const { search, channel, status, sort, offset, limit } = query;
+  const { search, channel, status, paymentStatus, deliveryStatus, from, to, sort, offset, limit } = query;
   const [sortField, sortDirection] = sort.split(":");
   const direction: "asc" | "desc" = sortDirection === "ASC" ? "asc" : "desc";
 
@@ -48,7 +48,10 @@ export async function findOrders(db: DbExec, query: FindOrdersQuery): Promise<Or
         ]
       } : {}),
       ...(channel ? { channel: channel } : {}),
-      ...(status ? { status: status } : {})
+      ...(status ? { status: status } : {}),
+      ...(paymentStatus ? { paymentStatus } : {}),
+      ...(deliveryStatus ? { deliveryStatus } : {}),
+      ...(from || to ? { createdAt: { gte: from, lte: to } } : {})
     },
     with: ORDER_RELATIONS,
     offset: offset,

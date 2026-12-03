@@ -127,6 +127,10 @@ export type FindOrdersParams = {
   search?: string;
   channel?: SalesChannel;
   status?: OrderStatus;
+  paymentStatus?: OrderPaymentStatus;
+  deliveryStatus?: OrderDeliveryStatus;
+  from?: string;
+  to?: string;
   sort?: string;
   offset?: number;
   limit?: number;

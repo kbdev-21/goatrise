@@ -86,18 +86,26 @@ export const PlaceOrderRequestSchema = CreateOrderRequestSchema.omit({
 });
 export type PlaceOrderRequest = z.infer<typeof PlaceOrderRequestSchema>;
 
-export const FindOrdersQuerySchema = z.object({
+const OrdersQueryFields = z.object({
   search: z.string().optional(),
   channel: z.enum(orderChannels).optional(),
   status: z.enum(orderStatuses).optional(),
+  paymentStatus: z.enum(orderPaymentStatuses).optional(),
+  deliveryStatus: z.enum(orderDeliveryStatuses).optional(),
+  from: z.coerce.date().optional(),
+  to: z.coerce.date().optional(),
   sort: z.string().default("createdAt:DESC"),
   offset: z.coerce.number().int().nonnegative().default(0),
   limit: z.coerce.number().int().positive().default(20)
 });
+export const FindOrdersQuerySchema = OrdersQueryFields.refine(
+  ({ from, to }) => !from || !to || from <= to,
+  { path: ["to"], message: "The end date must be on or after the start date" }
+);
 export type FindOrdersQuery = z.infer<typeof FindOrdersQuerySchema>;
 
 // đơn của user hiện tại: chỉ phân trang, luôn sort createdAt desc
-export const FindMyOrdersQuerySchema = FindOrdersQuerySchema.pick({
+export const FindMyOrdersQuerySchema = OrdersQueryFields.pick({
   offset: true,
   limit: true
 });
