@@ -422,7 +422,11 @@ export const vi = {
       eyebrow: "GOAT RISE · FOUNDED IN 2026",
       // mỗi phần tử là một dòng
       tagline: ["Real Improvements Start Everyday"],
-      follow: "Follow Us",
+      description: [
+        "GOAT RISE là thương hiệu thời trang Việt Nam. Chúng tôi tin rằng những lựa chọn nhỏ mỗi ngày giúp bạn tiến xa hơn hôm qua.",
+        "Từ lúc buộc dây giày đến hết trận, mỗi thiết kế đều gọn gàng, thoải mái và đủ bền để mặc đi mặc lại.",
+      ],
+      about: "Về chúng tôi",
     },
     scrollManifesto: {
       marqueeTop: ["Real Improvement", "Start Everyday"],
@@ -431,6 +435,24 @@ export const vi = {
       // mỗi phần tử là một dòng
       headline: ["Mọi thứ đều", "chuyển động"],
       subline: "Trừ tiêu chuẩn của chúng tôi.",
+    },
+    instagram: {
+      title: "The Everyday Club",
+      description:
+        "Phong cách, chuyển động và những khoảnh khắc cùng GOAT RISE.",
+      follow: "Follow Us",
+      followAriaLabel: "Theo dõi GOAT RISE trên Instagram (mở trong tab mới)",
+      postAriaLabel: (index: number) =>
+        `Xem ảnh ${index} trên Instagram GOAT RISE (mở trong tab mới)`,
+      imageAlts: [
+        "Phong cách sporty chic với polo và chân váy trắng trên sân thượng",
+        "Vận động viên bật nhảy dưới rổ bóng trong ảnh đen trắng",
+        "Polo và chân váy đen bên sân tennis",
+        "Polo trắng trong khoảnh khắc nghỉ trên sân thể thao",
+        "Người chơi tennis cầm vợt cạnh giỏ bóng",
+        "Vận động viên mặc polo trắng giao bóng tennis",
+        "Các gói hàng GOAT RISE với lời cảm ơn",
+      ],
     },
   },
 };

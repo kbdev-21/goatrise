@@ -1,10 +1,9 @@
 import { Fragment } from "react";
 import type { CSSProperties } from "react";
-import { FaInstagram } from "react-icons/fa6";
+import { Link } from "@tanstack/react-router";
 
 import introImg from "@/assets/goatrise-introduce.webp";
 import { RollText } from "@/components/shared/roll-text";
-import { INSTAGRAM_URL } from "@/constant/social";
 import { useReveal } from "@/hooks/use-reveal";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
 import { useT } from "@/i18n";
@@ -20,62 +19,58 @@ export function BrandQuotes() {
     end: 0.62,
     reducedValue: 1,
   });
-  const mediaRef = useScrollProgress<HTMLDivElement>();
-  const ctaRef = useReveal<HTMLDivElement>();
+  const introRef = useReveal<HTMLDivElement>();
 
   return (
-    <section className="border-t border-border">
-      {/* Ảnh chạy hết bề ngang, tagline và nút căn giữa */}
-      <div
-        ref={mediaRef}
-        className="relative aspect-[4/5] w-full overflow-hidden bg-muted sm:aspect-[16/9] lg:aspect-[21/9]"
-      >
-        <img
-          src={introImg}
-          alt="Goatrise"
-          loading="lazy"
-          className="absolute inset-0 size-full scale-[1.14] object-cover"
-          style={{ translate: "0 calc((var(--p, 0.5) - 0.5) * -8%)" }}
-        />
-        <div aria-hidden className="absolute inset-0 bg-black/40" />
-
-        {/* Tagline hiện khi ảnh cuộn tới */}
+    <section>
+      <div className="border-y border-border bg-background text-foreground">
         <div
-          ref={ctaRef}
-          className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white"
+          ref={introRef}
+          className="mx-auto grid max-w-[1500px] items-center gap-8 px-5 py-12 sm:gap-12 sm:py-16 md:grid-cols-2 lg:gap-20 lg:px-10 lg:py-20"
         >
-          <p
-            data-reveal
-            className="text-[11px] font-bold tracking-[0.22em] text-white/70"
-          >
-            {t.home.brandIntro.eyebrow}
-          </p>
-          <p
-            data-reveal
-            style={{ "--reveal-delay": "120ms" } as CSSProperties}
-            className="mt-5 text-[clamp(1.5rem,3.5vw,2.75rem)] leading-[0.95] font-extrabold tracking-[-0.03em] uppercase"
-          >
-            {t.home.brandIntro.tagline.map((line, index) => (
-              <Fragment key={line}>
-                {index > 0 ? <br /> : null}
-                {line}
-              </Fragment>
-            ))}
-          </p>
-          <div
-            data-reveal
-            style={{ "--reveal-delay": "240ms" } as CSSProperties}
-            className="mt-8"
-          >
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex h-11 items-center gap-3 border border-white/60 px-7 text-[11px] font-bold tracking-[0.18em] uppercase transition-colors duration-300 hover:border-white hover:bg-white hover:text-black"
+          <div className="@container min-w-0 max-w-xl">
+            <p
+              data-reveal
+              className="text-[11px] font-bold tracking-[0.18em] text-muted-foreground"
             >
-              <FaInstagram aria-hidden className="size-4" />
-              <RollText label={t.home.brandIntro.follow} />
-            </a>
+              {t.home.brandIntro.eyebrow}
+            </p>
+            <h2
+              data-reveal
+              style={{ "--reveal-delay": "120ms" } as CSSProperties}
+              className="mt-5 font-logo text-[min(2rem,5.2cqw)] leading-none font-bold tracking-tight whitespace-nowrap uppercase"
+            >
+              {t.home.brandIntro.tagline.join(" ")}
+            </h2>
+            <div
+              data-reveal
+              style={{ "--reveal-delay": "240ms" } as CSSProperties}
+              className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground"
+            >
+              {t.home.brandIntro.description.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <div
+              data-reveal
+              style={{ "--reveal-delay": "360ms" } as CSSProperties}
+              className="mt-7"
+            >
+              <Link
+                to="/about"
+                className="group inline-flex h-11 items-center border border-foreground px-7 text-[11px] font-bold tracking-[0.18em] uppercase transition-colors duration-300 hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+              >
+                <RollText label={t.home.brandIntro.about} />
+              </Link>
+            </div>
+          </div>
+          <div data-reveal className="group overflow-hidden [--reveal-y:0px]">
+            <img
+              src={introImg}
+              alt=""
+              loading="lazy"
+              className="aspect-[5/4] w-full bg-muted object-cover object-[center_65%] motion-safe:[clip-path:inset(0_35%_0_0)] motion-safe:transition-[clip-path] motion-safe:duration-1000 motion-safe:ease-(--ease-smooth) motion-safe:group-data-[inview=true]:[clip-path:inset(0)]"
+            />
           </div>
         </div>
       </div>

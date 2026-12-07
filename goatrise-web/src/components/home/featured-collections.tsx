@@ -24,7 +24,7 @@ export function FeaturedCollections({
   const isSingle = collections.length === 1;
 
   return (
-    <section ref={ref} className="pb-20">
+    <section ref={ref} className="pb-12 sm:pb-16 lg:pb-20">
       <div
         className={cn(
           "grid grid-cols-1 gap-0",

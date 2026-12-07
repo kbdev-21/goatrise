@@ -7,14 +7,15 @@ import { Hero } from "@/components/home/hero";
 import { IntroLeap } from "@/components/home/intro-leap";
 import { FeaturedCollections } from "@/components/home/featured-collections";
 import { FeaturedProducts } from "@/components/home/featured-products";
-import { CollectionStack } from "@/components/home/collection-stack";
+// import { CollectionStack } from "@/components/home/collection-stack";
 import { BrandQuotes } from "@/components/home/brand-quotes";
+import { InstagramSection } from "@/components/home/instagram-section";
 import { seo } from "@/lib/seo";
 
 const FEATURED_PRODUCT_LIMIT = 8;
 const FEATURED_CATEGORY_LIMIT = 2;
 // mỗi thẻ cao gần một màn hình, nhiều hơn thì trang chủ cuộn quá dài
-const COLLECTION_STACK_LIMIT = 4;
+// const COLLECTION_STACK_LIMIT = 4;
 
 export const Route = createFileRoute("/")({
   head: ({ match }) => seo({ locale: match.context.locale, path: "/" }),
@@ -50,12 +51,14 @@ function App() {
     .slice(0, FEATURED_CATEGORY_LIMIT);
 
   // chồng thẻ: bộ sưu tập (type COLLECTION) đang bật, cùng thứ tự với trang /collections
+  /*
   const stackCollections = collections
     .filter(
       (collection) => collection.isActive && collection.type === "COLLECTION"
     )
     .sort((a, b) => b.displayPriority - a.displayPriority)
     .slice(0, COLLECTION_STACK_LIMIT);
+  */
 
   return (
     <>
@@ -66,7 +69,8 @@ function App() {
 
       <FeaturedProducts products={featuredProducts} />
       <FeaturedCollections collections={featuredCategories} />
-      <CollectionStack collections={stackCollections} />
+      {/* <CollectionStack collections={stackCollections} /> */}
+      <InstagramSection />
       <BrandQuotes />
     </>
   );

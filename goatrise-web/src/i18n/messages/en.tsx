@@ -422,7 +422,11 @@ export const en: Messages = {
         "To us, GOAT isn't a title reserved for someone else. It's the best version of you, built by you every day. Every GOAT RISE piece reminds you of the goals you're chasing and your own will to never give up.",
       eyebrow: "GOAT RISE · FOUNDED IN 2026",
       tagline: ["Real Improvements Start Everyday"],
-      follow: "Follow Us",
+      description: [
+        "GOAT RISE is a Vietnamese fashion brand. We believe small choices made daily help you get better than you were yesterday.",
+        "From lacing up to the end of the game, every piece is clean, comfortable, and built to be worn on repeat.",
+      ],
+      about: "About Us",
     },
     scrollManifesto: {
       marqueeTop: ["Real Improvement", "Start Everyday"],
@@ -430,6 +434,23 @@ export const en: Messages = {
       eyebrow: "Goat Rise · Est. 2026",
       headline: ["Everything", "moves"],
       subline: "Except our standards.",
+    },
+    instagram: {
+      title: "The Everyday Club",
+      description: "Style, movement and everyday moments with GOAT RISE.",
+      follow: "Follow Us",
+      followAriaLabel: "Follow GOAT RISE on Instagram (opens in a new tab)",
+      postAriaLabel: (index: number) =>
+        `View photo ${index} on GOAT RISE Instagram (opens in a new tab)`,
+      imageAlts: [
+        "Sporty chic styling with a white polo and skirt on a rooftop",
+        "A basketball player jumping under the hoop in black and white",
+        "A black polo and skirt beside a tennis court",
+        "A white polo during a break on the sports court",
+        "A tennis player holding a racket beside a basket of balls",
+        "A tennis player in a white polo serving",
+        "GOAT RISE packages with a thank-you message",
+      ],
     },
   },
 };

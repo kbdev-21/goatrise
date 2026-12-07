@@ -295,7 +295,11 @@ export function ProductDetailView({ product }: { product: ProductDetail }) {
                 ))}
               </div>
             </div>
-          ) : null}
+          ) : (
+            <p className="mt-6 text-[11px] font-semibold tracking-widest uppercase">
+              Free Size
+            </p>
+          )}
 
           {/* Quantity */}
           <div className="mt-6">

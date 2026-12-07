@@ -174,6 +174,33 @@
     transform: none;
   }
 
+  .instagram-window {
+    overflow: hidden;
+  }
+
+  .instagram-track {
+    display: flex;
+    width: max-content;
+    animation: instagram-marquee 70s linear infinite;
+  }
+
+  .instagram-group {
+    display: flex;
+    min-width: 100vw;
+    flex-shrink: 0;
+  }
+
+  .instagram-post {
+    flex-grow: 1;
+    width: clamp(13rem, 24vw, 24rem);
+    aspect-ratio: 4 / 5;
+  }
+
+  .instagram-window:hover .instagram-track,
+  .instagram-window:focus-within .instagram-track {
+    animation-play-state: paused;
+  }
+
   /* Vỏ header: chỉ đổi màu nền / chữ khi rời hero */
   .header-shell {
     transition:
@@ -433,6 +460,12 @@
   }
 }
 
+@keyframes instagram-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @keyframes hero-open {
   from {
     clip-path: inset(22% 38% 22% 38%);
@@ -443,6 +476,20 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .instagram-window {
+    overflow-x: auto;
+  }
+
+  .instagram-track {
+    animation: none;
+    transform: none;
+  }
+
+  .instagram-group[aria-hidden="true"],
+  .instagram-post[data-copy="true"] {
+    display: none;
+  }
+
   [data-reveal],
   [data-reveal][data-inview="true"] {
     opacity: 1;
