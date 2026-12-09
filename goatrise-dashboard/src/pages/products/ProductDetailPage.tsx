@@ -78,6 +78,7 @@ export default function ProductDetailPage() {
       markdownDescription:
         markdownEn && markdownVi ? { en: markdownEn, vi: markdownVi } : undefined,
       imgUrls: imgUrls.length > 0 ? imgUrls : undefined,
+      thumbnailImgUrls: value.thumbnailImgUrls,
       // null = xóa ảnh size chart
       sizeImgUrl: sizeImgUrl || null,
       displayPrice: undefined,
@@ -161,7 +162,11 @@ export default function ProductDetailPage() {
           <Spinner className="text-muted-foreground" />
         </div>
       ) : (
-        <ProductInfoForm value={value} onChange={setValue} items={itemsQuery.data ?? []} />
+        <ProductInfoForm
+          value={value}
+          onChange={(update) => setValue((current) => current && update(current))}
+          items={itemsQuery.data ?? []}
+        />
       )}
 
       <DeleteProductDialog
@@ -242,6 +247,7 @@ function productToFormValue(product: ProductDetail): ProductInfoFormValue {
     markdownDescriptionEn: product.markdownDescription?.en ?? "",
     markdownDescriptionVi: product.markdownDescription?.vi ?? "",
     imgUrls: product.imgUrls ?? [],
+    thumbnailImgUrls: product.thumbnailImgUrls ?? [],
     sizeImgUrl: product.sizeImgUrl ?? "",
     comparePrice: product.comparePrice?.toString() ?? "",
     comparePriceEnabled: product.comparePrice !== null,

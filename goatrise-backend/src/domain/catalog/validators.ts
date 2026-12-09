@@ -7,6 +7,8 @@ const LanguageStringSchema = z.object({
 
 const ItemAttributeSchema = z.enum(["COLOR", "SIZE"]);
 
+const ThumbnailImgUrlsSchema = z.array(z.string().trim().min(1)).max(2);
+
 const ItemIdsSchema = z.array(z.uuid())
   .refine((arr) => new Set(arr).size === arr.length, { message: "itemIds must not contain duplicates" });
 
@@ -19,6 +21,7 @@ export const CreateProductRequestSchema = z.object({
   shortDescription: LanguageStringSchema,
   markdownDescription: LanguageStringSchema.optional(),
   imgUrls: z.array(z.string().trim().min(1)).optional(),
+  thumbnailImgUrls: ThumbnailImgUrlsSchema.optional(),
   sizeImgUrl: z.string().trim().min(1).optional(),
   displayPrice: z.number().int().nonnegative().optional(),
   comparePrice: z.number().int().nonnegative().optional(),
@@ -35,6 +38,7 @@ export const UpdateProductRequestSchema = z.object({
   shortDescription: LanguageStringSchema.optional(),
   markdownDescription: LanguageStringSchema.optional(),
   imgUrls: z.array(z.string().trim().min(1)).optional(),
+  thumbnailImgUrls: ThumbnailImgUrlsSchema.optional(),
   sizeImgUrl: z.string().trim().min(1).nullable().optional(),
   displayPrice: z.number().int().nonnegative().optional(),
   comparePrice: z.number().int().nonnegative().nullable().optional(),

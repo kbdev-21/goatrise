@@ -41,6 +41,7 @@ export type ProductBase = {
   shortDescription: LanguageString;
   markdownDescription: LanguageString | null;
   imgUrls: string[] | null;
+  thumbnailImgUrls: string[];
   sizeImgUrl: string | null;
   displayPrice: number | null;
   comparePrice: number | null;
@@ -68,6 +69,7 @@ export type CreateProductRequest = {
   shortDescription: LanguageString;
   markdownDescription?: LanguageString;
   imgUrls?: string[];
+  thumbnailImgUrls?: string[];
   sizeImgUrl?: string;
   displayPrice?: number;
   comparePrice?: number;
@@ -83,6 +85,7 @@ export type UpdateProductRequest = {
   shortDescription?: LanguageString;
   markdownDescription?: LanguageString;
   imgUrls?: string[];
+  thumbnailImgUrls?: string[];
   sizeImgUrl?: string | null;
   displayPrice?: number;
   comparePrice?: number | null;

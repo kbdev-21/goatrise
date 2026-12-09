@@ -27,6 +27,7 @@ export type ProductInfoFormValue = {
   markdownDescriptionEn: string;
   markdownDescriptionVi: string;
   imgUrls: string[];
+  thumbnailImgUrls: string[];
   sizeImgUrl: string;
   comparePrice: string;
   comparePriceEnabled: boolean;
@@ -46,6 +47,7 @@ export const EMPTY_PRODUCT_INFO_FORM_VALUE: ProductInfoFormValue = {
   markdownDescriptionEn: "",
   markdownDescriptionVi: "",
   imgUrls: [],
+  thumbnailImgUrls: [],
   sizeImgUrl: "",
   comparePrice: "",
   comparePriceEnabled: false,
@@ -62,31 +64,25 @@ export default function ProductInfoForm({
   items,
 }: {
   value: ProductInfoFormValue;
-  onChange: (value: ProductInfoFormValue) => void;
+  onChange: (update: (current: ProductInfoFormValue) => ProductInfoFormValue) => void;
   items: Item[];
 }) {
-  const set = (patch: Partial<ProductInfoFormValue>) => onChange({ ...value, ...patch });
+  const set = (patch: Partial<ProductInfoFormValue>) =>
+    onChange((current) => ({ ...current, ...patch }));
 
   const [itemDialogOpen, setItemDialogOpen] = useState(false);
   const [shortDescLang, setShortDescLang] = useState<"en" | "vi">("vi");
   const [markdownDescLang, setMarkdownDescLang] = useState<"en" | "vi">("vi");
 
-  const addImgUrl = (url: string) => set({ imgUrls: [...value.imgUrls, url] });
-  const removeImgUrl = (index: number) =>
-    set({ imgUrls: value.imgUrls.filter((_, i) => i !== index) });
-  const moveImgUrl = (index: number, target: number) => {
-    if (target < 0 || target >= value.imgUrls.length) return;
-    const next = [...value.imgUrls];
-    [next[index], next[target]] = [next[target], next[index]];
-    set({ imgUrls: next });
-  };
-
   const addItemId = (itemId: string) => {
     const imgUrl = items.find((it) => it.id === itemId)?.imgUrl;
-    const shouldAddImg = !!imgUrl && !value.imgUrls.includes(imgUrl);
-    set({
-      itemIds: [...value.itemIds, itemId],
-      imgUrls: shouldAddImg ? [...value.imgUrls, imgUrl] : value.imgUrls,
+    onChange((current) => {
+      const shouldAddImg = !!imgUrl && !current.imgUrls.includes(imgUrl);
+      return {
+        ...current,
+        itemIds: [...current.itemIds, itemId],
+        imgUrls: shouldAddImg ? [...current.imgUrls, imgUrl] : current.imgUrls,
+      };
     });
   };
   const removeItemId = (itemId: string) =>
@@ -173,27 +169,26 @@ export default function ProductInfoForm({
           />
         </div>
 
-        <div className="flex flex-col gap-1.5">
-          <FieldLabel>Images</FieldLabel>
-          <div className="flex flex-wrap items-center gap-2">
-            {value.imgUrls.map((url, index) => (
-              <ImageThumbnail
-                key={index}
-                url={url}
-                onRemove={() => removeImgUrl(index)}
-                onMoveLeft={
-                  index > 0 ? () => moveImgUrl(index, index - 1) : undefined
-                }
-                onMoveRight={
-                  index < value.imgUrls.length - 1
-                    ? () => moveImgUrl(index, index + 1)
-                    : undefined
-                }
-              />
-            ))}
-            <ImageUploadButton onUpload={addImgUrl} />
-          </div>
-        </div>
+        <ProductImagesField
+          label="Images"
+          urls={value.imgUrls}
+          onChange={(update) =>
+            onChange((current) => ({ ...current, imgUrls: update(current.imgUrls) }))
+          }
+        />
+
+        <ProductImagesField
+          label="Thumbnail images"
+          description="Add up to 2 images for product cards. The second appears on hover."
+          maxImages={2}
+          urls={value.thumbnailImgUrls}
+          onChange={(update) =>
+            onChange((current) => ({
+              ...current,
+              thumbnailImgUrls: update(current.thumbnailImgUrls),
+            }))
+          }
+        />
 
         <div className="flex flex-col gap-1.5">
           <FieldLabel>Size chart image</FieldLabel>
@@ -322,6 +317,55 @@ export default function ProductInfoForm({
         onAdd={addItemId}
       />
     </>
+  );
+}
+
+function ProductImagesField({
+  label,
+  description,
+  maxImages,
+  urls,
+  onChange,
+}: {
+  label: string;
+  description?: string;
+  maxImages?: number;
+  urls: string[];
+  onChange: (update: (current: string[]) => string[]) => void;
+}) {
+  const canAdd = (count: number) => maxImages === undefined || count < maxImages;
+
+  function moveImage(index: number, target: number) {
+    onChange((current) => {
+      const next = [...current];
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
+  }
+
+  return (
+    <div role="group" aria-label={label} className="flex flex-col gap-1.5">
+      <FieldLabel>{label}</FieldLabel>
+      {description && <p className="text-muted-foreground text-xs">{description}</p>}
+      <div className="flex flex-wrap items-center gap-2">
+        {urls.map((url, index) => (
+          <ImageThumbnail
+            key={index}
+            url={url}
+            onRemove={() => onChange((current) => current.filter((_, i) => i !== index))}
+            onMoveLeft={index > 0 ? () => moveImage(index, index - 1) : undefined}
+            onMoveRight={index < urls.length - 1 ? () => moveImage(index, index + 1) : undefined}
+          />
+        ))}
+        {canAdd(urls.length) && (
+          <ImageUploadButton
+            onUpload={(url) =>
+              onChange((current) => (canAdd(current.length) ? [...current, url] : current))
+            }
+          />
+        )}
+      </div>
+    </div>
   );
 }
 

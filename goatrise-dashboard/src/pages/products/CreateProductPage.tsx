@@ -49,6 +49,7 @@ export default function CreateProductPage() {
       markdownDescription:
         markdownEn && markdownVi ? { en: markdownEn, vi: markdownVi } : undefined,
       imgUrls: imgUrls.length > 0 ? imgUrls : undefined,
+      thumbnailImgUrls: value.thumbnailImgUrls,
       sizeImgUrl: sizeImgUrl || undefined,
       displayPrice: undefined,
       comparePrice: value.comparePriceEnabled ? Number(value.comparePrice || "0") : undefined,
