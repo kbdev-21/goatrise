@@ -15,7 +15,10 @@ export function ProductCard({
   const l = useLocalized();
   const formatPrice = useFormatPrice();
   const images = product.imgUrls ?? [];
-  const hoverImage = images[1]; // ảnh thứ 2 fade lên khi hover (nếu có)
+  const thumbnails = product.thumbnailImgUrls ?? [];
+  const mainImage = thumbnails[0] ?? images[0];
+  const hoverImage =
+    thumbnails.length === 0 ? images[1] : thumbnails[1] ?? images[0];
 
   const price = product.displayPrice ?? product.items[0]?.price ?? null;
   const colors = [
@@ -34,16 +37,16 @@ export function ProductCard({
       className={cn("group block", className)}
     >
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-muted">
-        {images.length > 0 ? (
+        {mainImage ? (
           <>
-            {/* lớp nền: ảnh đầu, cố định, luôn đục 100% */}
+            {/* lớp nền: ảnh mặc định của card */}
             <img
-              src={images[0]}
+              src={mainImage}
               alt={l(product.title)}
               loading="lazy"
               className="absolute inset-0 size-full object-cover"
             />
-            {/* lớp trên: ảnh thứ 2, ẩn sẵn, fade hiện lên khi hover */}
+            {/* lớp trên: ảnh hover, ẩn sẵn, fade hiện lên khi hover */}
             {hoverImage ? (
               <img
                 src={hoverImage}
