@@ -2,7 +2,6 @@ import { Fragment } from "react";
 import type { CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 
-import introImg from "@/assets/goatrise-introduce.webp";
 import { RollText } from "@/components/shared/roll-text";
 import { useReveal } from "@/hooks/use-reveal";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
@@ -24,11 +23,17 @@ export function BrandQuotes() {
   return (
     <section>
       <div className="border-y border-border bg-background text-foreground">
-        <div
-          ref={introRef}
-          className="mx-auto grid max-w-[1500px] items-center gap-8 px-5 py-12 sm:gap-12 sm:py-16 md:grid-cols-2 lg:gap-20 lg:px-10 lg:py-20"
-        >
-          <div className="@container min-w-0 max-w-xl">
+        <div ref={introRef} className="px-5 py-12 sm:py-16 lg:px-10 lg:py-20">
+          <div className="@container mx-auto max-w-xl text-center">
+            <img
+              data-reveal
+              src="/goatrise-bg-logo.png"
+              alt=""
+              width={128}
+              height={64}
+              loading="lazy"
+              className="mx-auto mb-3 h-12 w-24 object-cover mix-blend-multiply sm:mb-4 sm:h-16 sm:w-32 dark:mix-blend-screen dark:invert"
+            />
             <p
               data-reveal
               className="text-[11px] font-bold tracking-[0.18em] text-muted-foreground"
@@ -63,14 +68,6 @@ export function BrandQuotes() {
                 <RollText label={t.home.brandIntro.about} />
               </Link>
             </div>
-          </div>
-          <div data-reveal className="group overflow-hidden [--reveal-y:0px]">
-            <img
-              src={introImg}
-              alt=""
-              loading="lazy"
-              className="aspect-[5/4] w-full bg-muted object-cover object-[center_65%] motion-safe:[clip-path:inset(0_35%_0_0)] motion-safe:transition-[clip-path] motion-safe:duration-1000 motion-safe:ease-(--ease-smooth) motion-safe:group-data-[inview=true]:[clip-path:inset(0)]"
-            />
           </div>
         </div>
       </div>

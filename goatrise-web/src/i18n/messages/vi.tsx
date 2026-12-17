@@ -423,8 +423,9 @@ export const vi = {
       // mỗi phần tử là một dòng
       tagline: ["Real Improvements Start Everyday"],
       description: [
-        "GOAT RISE là thương hiệu thời trang Việt Nam. Chúng tôi tin rằng những lựa chọn nhỏ mỗi ngày giúp bạn tiến xa hơn hôm qua.",
-        "Từ lúc buộc dây giày đến hết trận, mỗi thiết kế đều gọn gàng, thoải mái và đủ bền để mặc đi mặc lại.",
+        "GOAT RISE là local brand thời trang Việt Nam. Chúng mình tin rằng tiến bộ đến từ những lựa chọn nhỏ, lặp lại mỗi ngày, chứ không phải từ một khoảnh khắc lớn.",
+        "Mỗi thiết kế được làm để đi cùng bạn trong những ngày đó, từ lúc buộc dây giày cho đến khi trận đấu kết thúc. Gọn gàng, thoải mái, đủ bền để mặc đi mặc lại.",
+        "Chúng tôi không chạy theo hình ảnh để trở thành người giỏi nhất. Chỉ theo đuổi phiên bản tốt hơn của chính mình hôm qua.",
       ],
       about: "Về chúng tôi",
     },
