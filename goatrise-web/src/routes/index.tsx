@@ -8,7 +8,8 @@ import { IntroLeap } from "@/components/home/intro-leap";
 import { FeaturedCollections } from "@/components/home/featured-collections";
 import { FeaturedProducts } from "@/components/home/featured-products";
 // import { CollectionStack } from "@/components/home/collection-stack";
-import { BrandQuotes } from "@/components/home/brand-quotes";
+import { BrandIntro } from "@/components/home/brand-intro";
+import { BrandManifesto } from "@/components/home/brand-manifesto";
 import { InstagramSection } from "@/components/home/instagram-section";
 import { seo } from "@/lib/seo";
 
@@ -71,7 +72,8 @@ function App() {
       <FeaturedCollections collections={featuredCategories} />
       {/* <CollectionStack collections={stackCollections} /> */}
       <InstagramSection />
-      <BrandQuotes />
+      <BrandIntro />
+      <BrandManifesto />
     </>
   );
 }

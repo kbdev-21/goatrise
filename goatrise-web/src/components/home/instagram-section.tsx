@@ -32,19 +32,16 @@ export function InstagramSection() {
     <section
       ref={revealRef}
       aria-labelledby="instagram-title"
-      className="instagram-section border-t border-border py-12 sm:py-16 lg:py-20"
+      className="instagram-section border-t border-border pt-10 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20"
     >
       <div
         data-reveal
         className="mx-auto flex max-w-[1500px] flex-col items-start gap-6 px-5 pb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-10 lg:px-10 lg:pb-12"
       >
         <div>
-          <p className="text-[11px] font-bold tracking-[0.18em] text-muted-foreground uppercase">
-            Instagram · @goatrise.vn
-          </p>
           <h2
             id="instagram-title"
-            className="mt-4 font-logo text-[clamp(2rem,4.5vw,4rem)] leading-none font-extrabold tracking-[-0.04em] uppercase"
+            className="font-logo text-[clamp(2rem,4.5vw,4rem)] leading-none font-extrabold tracking-[-0.04em] uppercase"
           >
             {t.title}
           </h2>

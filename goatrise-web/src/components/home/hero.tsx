@@ -63,7 +63,8 @@ export function Hero({ collection }: { collection?: Collection }) {
 
             <div className="mt-6">
               <Link
-                to="/products"
+                to={collection ? "/collections/$id" : "/products"}
+                params={collection ? { id: collection.id } : undefined}
                 className="group inline-flex h-11 items-center gap-3 border border-white/45 px-7 text-[11px] font-bold tracking-[0.18em] uppercase transition-colors duration-300 hover:border-white hover:bg-white hover:text-black"
               >
                 <RollText label={t.home.hero.cta} />

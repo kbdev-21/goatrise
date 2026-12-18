@@ -420,7 +420,6 @@ export const en: Messages = {
     brandIntro: {
       manifesto:
         "To us, GOAT isn't a title reserved for someone else. It's the best version of you, built by you every day. Every GOAT RISE piece reminds you of the goals you're chasing and your own will to never give up.",
-      eyebrow: "GOAT RISE · FOUNDED IN 2026",
       tagline: ["Real Improvements Start Everyday"],
       description: [
         "GOAT RISE is a Vietnamese fashion brand. We believe small choices made daily help you get better than you were yesterday.",
@@ -436,7 +435,7 @@ export const en: Messages = {
       subline: "Except our standards.",
     },
     instagram: {
-      title: "The Everyday Club",
+      title: "THE GOAT CLUB",
       description: "Style, movement and everyday moments with GOAT RISE.",
       follow: "Follow Us",
       followAriaLabel: "Follow GOAT RISE on Instagram (opens in a new tab)",

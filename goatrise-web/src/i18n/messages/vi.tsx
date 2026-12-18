@@ -411,7 +411,7 @@ export const vi = {
       title: "Sản phẩm nổi bật",
     },
     featuredCollections: {
-      cta: "Shop now",
+      cta: "Khám phá",
     },
     collectionStack: {
       title: "Bộ sưu tập",
@@ -419,7 +419,6 @@ export const vi = {
     brandIntro: {
       manifesto:
         "Với chúng tôi, GOAT không phải danh hiệu cho ai khác. Đó là phiên bản tốt nhất của chính bạn, và bạn tạo ra nó mỗi ngày. Mỗi món đồ của GOAT RISE nhắc bạn nhớ mục tiêu mình đang theo đuổi, và ý chí không bỏ cuộc của chính mình.",
-      eyebrow: "GOAT RISE · FOUNDED IN 2026",
       // mỗi phần tử là một dòng
       tagline: ["Real Improvements Start Everyday"],
       description: [
@@ -438,7 +437,7 @@ export const vi = {
       subline: "Trừ tiêu chuẩn của chúng tôi.",
     },
     instagram: {
-      title: "The Everyday Club",
+      title: "THE GOAT CLUB",
       description:
         "Phong cách, chuyển động và những khoảnh khắc cùng GOAT RISE.",
       follow: "Follow Us",

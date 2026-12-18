@@ -5,6 +5,8 @@ type Options = {
   start?: number;
   /** Mốc kết thúc (1 = mép dưới vừa vượt khỏi đỉnh viewport) */
   end?: number;
+  /** Kết thúc sớm hơn nếu trang không cuộn được tới mốc end */
+  finishByPageEnd?: boolean;
   /** Tên CSS variable nhận giá trị 0 → 1 */
   varName?: string;
   /** Giá trị dùng khi người dùng tắt hiệu ứng chuyển động */
@@ -19,6 +21,7 @@ type Options = {
 export function useScrollProgress<T extends HTMLElement>({
   start = 0,
   end = 1,
+  finishByPageEnd = false,
   varName = "--p",
   reducedValue = 0,
 }: Options = {}) {
@@ -41,7 +44,20 @@ export function useScrollProgress<T extends HTMLElement>({
       const rect = el.getBoundingClientRect();
       const travel = window.innerHeight + rect.height;
       const raw = travel === 0 ? 0 : (window.innerHeight - rect.top) / travel;
-      const progress = (raw - start) / (end - start);
+      const scroller = finishByPageEnd ? document.scrollingElement : null;
+      let finish = end;
+      if (scroller && travel > 0) {
+        // Chừa 1px vì scrollTop có thể lẻ, còn scrollHeight là số nguyên.
+        const remaining = Math.max(
+          0,
+          scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop - 1
+        );
+        finish = Math.min(end, raw + remaining / travel);
+      }
+      const progress =
+        finish > start
+          ? (raw - start) / (finish - start)
+          : Number(raw >= finish);
       el.style.setProperty(
         varName,
         Math.min(1, Math.max(0, progress)).toFixed(4)
@@ -72,7 +88,7 @@ export function useScrollProgress<T extends HTMLElement>({
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, [start, end, varName, reducedValue]);
+  }, [start, end, finishByPageEnd, varName, reducedValue]);
 
   return ref;
 }
