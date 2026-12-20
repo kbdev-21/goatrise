@@ -403,6 +403,8 @@ export const vi = {
     },
     hero: {
       cta: "Khám phá",
+      slideNavigation: "Chọn bộ sưu tập nổi bật",
+      slideLabel: (title: string) => `Hiển thị bộ sưu tập ${title}`,
       // dùng khi chưa có COLLECTION nào được featured
       fallbackDescription:
         "Bộ sưu tập đầu tiên của GOAT RISE - hoạt phục và thời trang cổ điển được thiết kế để đồng hành cùng bạn mỗi ngày.",

@@ -405,6 +405,8 @@ export const en: Messages = {
     },
     hero: {
       cta: "Explore",
+      slideNavigation: "Choose a featured collection",
+      slideLabel: (title: string) => `Show the ${title} collection`,
       fallbackDescription:
         "The first GOAT RISE collection - activewear and classic fashion designed to be with you every day.",
     },

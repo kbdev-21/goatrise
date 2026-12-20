@@ -62,7 +62,10 @@ function CollectionDetailPage() {
   return (
     <>
       {/* Hero: ảnh bộ sưu tập, chữ nằm góc dưới */}
-      <section className="relative h-[70svh] min-h-[28rem] w-full overflow-hidden bg-black text-white">
+      <section
+        data-header-zone
+        className="relative -mt-12 h-[70svh] min-h-[28rem] w-full overflow-hidden bg-black text-white md:-mt-14"
+      >
         {collection.imgUrl ? (
           <img
             src={collection.imgUrl}
@@ -75,6 +78,10 @@ function CollectionDetailPage() {
         <div
           aria-hidden
           className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-linear-to-b from-black/65 to-transparent md:h-32"
         />
 
         <div className="relative z-10 mx-auto flex h-full w-full max-w-[1500px] flex-col justify-end px-5 pb-12 lg:px-10 lg:pb-16">

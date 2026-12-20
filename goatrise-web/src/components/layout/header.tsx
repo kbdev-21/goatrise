@@ -34,7 +34,10 @@ export function Header() {
     select: (s) => s.location.pathname,
   });
   const isHome = pathname === "/";
-  const hasHeroHeader = isHome || pathname === "/collections";
+  const hasHeroHeader =
+    isHome ||
+    pathname === "/collections" ||
+    pathname.startsWith("/collections/");
   // trang chủ mở ra là đang ở intro: giấu nội dung header ngay từ lần render đầu
   // (cả SSR), không để nó hiện ra rồi mới biến mất. Intro chỉ chạy một lần mỗi
   // lần tải trang: đã xem rồi thì quay lại trang chủ không giấu nữa

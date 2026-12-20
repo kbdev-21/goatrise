@@ -15,6 +15,7 @@ import { seo } from "@/lib/seo";
 
 const FEATURED_PRODUCT_LIMIT = 8;
 const FEATURED_CATEGORY_LIMIT = 2;
+const HERO_COLLECTION_LIMIT = 4;
 // mỗi thẻ cao gần một màn hình, nhiều hơn thì trang chủ cuộn quá dài
 // const COLLECTION_STACK_LIMIT = 4;
 
@@ -43,10 +44,9 @@ function App() {
     .filter((collection) => collection.isActive && collection.isFeatured)
     .sort((a, b) => b.displayPriority - a.displayPriority);
 
-  // hero: COLLECTION featured đứng đầu; khối dưới: 2 CATEGORY featured đầu
-  const heroCollection = featured.find(
-    (collection) => collection.type === "COLLECTION"
-  );
+  const heroCollections = featured
+    .filter((collection) => collection.type === "COLLECTION")
+    .slice(0, HERO_COLLECTION_LIMIT);
   const featuredCategories = featured
     .filter((collection) => collection.type === "CATEGORY")
     .slice(0, FEATURED_CATEGORY_LIMIT);
@@ -65,7 +65,7 @@ function App() {
     <>
       {/* màn mở đầu cuộn ngang: logo + tên thương hiệu, hết dải thì hero trượt ngang vào */}
       <IntroLeap>
-        <Hero collection={heroCollection} />
+        <Hero collections={heroCollections} />
       </IntroLeap>
 
       <FeaturedProducts products={featuredProducts} />
