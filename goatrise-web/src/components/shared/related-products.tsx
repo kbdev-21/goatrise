@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import type { Product, ProductDetail } from "@/api/product/api";
 import type { CollectionBase } from "@/api/collection/api";
-import { collectionQueryOptions } from "@/api/collection/query-hooks";
+import { collectionBySlugQueryOptions } from "@/api/collection/query-hooks";
 import { ProductCard } from "@/components/shared/product-card";
 import { RollText } from "@/components/shared/roll-text";
 import { useReveal } from "@/hooks/use-reveal";
@@ -16,7 +16,7 @@ const RELATED_LIMIT = 4;
 /**
  * Sản phẩm liên quan: lấy từ danh mục (CATEGORY) của sản phẩm, không có thì
  * lấy collection đang bật đầu tiên. Backend chưa có endpoint riêng nên dùng
- * GET /api/collections/:id (products đã kèm items, đủ cho ProductCard).
+ * GET /api/collections/by-slug/:slug (products đã kèm items, đủ cho ProductCard).
  */
 export function RelatedProducts({ product }: { product: ProductDetail }) {
   const source =
@@ -25,7 +25,7 @@ export function RelatedProducts({ product }: { product: ProductDetail }) {
 
   // nằm dưới màn hình đầu nên fetch phía client, không chặn loader của trang
   const { data: collection } = useQuery({
-    ...collectionQueryOptions(source?.id ?? ""),
+    ...collectionBySlugQueryOptions(source?.slug ?? ""),
     enabled: Boolean(source),
   });
 
@@ -68,8 +68,8 @@ function RelatedGrid({
         </h2>
 
         <Link
-          to="/collections/$id"
-          params={{ id: source.id }}
+          to="/collections/$slug"
+          params={{ slug: source.slug }}
           className="group shrink-0 pb-1 text-[11px] font-bold tracking-[0.14em] uppercase opacity-55 transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100"
         >
           <RollText label={t.common.seeAll} />

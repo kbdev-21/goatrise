@@ -7,7 +7,9 @@ export async function findAllCollections(): Promise<Collection[]> {
 }
 
 export async function getCollectionBySlug(slug: string): Promise<CollectionDetail> {
-  const res = await axiosInstance.get<CollectionDetail>(`/api/collections/by-slug/${slug}`);
+  const res = await axiosInstance.get<CollectionDetail>(
+    `/api/collections/by-slug/${encodeURIComponent(slug)}`
+  );
   return res.data;
 }
 

@@ -77,8 +77,8 @@ function CollectionCard({
       }
     >
       <Link
-        to="/collections/$id"
-        params={{ id: collection.id }}
+        to="/collections/$slug"
+        params={{ slug: collection.slug }}
         className="stack-card group relative block size-full overflow-hidden bg-neutral-900 text-white"
       >
         {collection.imgUrl ? (

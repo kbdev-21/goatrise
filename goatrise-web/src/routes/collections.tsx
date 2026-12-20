@@ -82,8 +82,8 @@ function CollectionRow({
   return (
     <Link
       ref={rowRef}
-      to="/collections/$id"
-      params={{ id: collection.id }}
+      to="/collections/$slug"
+      params={{ slug: collection.slug }}
       className="group relative isolate grid overflow-hidden bg-black text-white before:col-start-1 before:row-start-1 before:aspect-[4/5] sm:before:aspect-[3/2] lg:before:aspect-[16/9]"
     >
       <div

@@ -1,24 +1,54 @@
 import { useMemo } from "react";
 import type { CSSProperties } from "react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Link,
+  notFound,
+  redirect,
+} from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 
-import { collectionQueryOptions } from "@/api/collection/query-hooks";
+import {
+  collectionBySlugQueryOptions,
+  collectionQueryOptions,
+} from "@/api/collection/query-hooks";
 import { ProductCard } from "@/components/shared/product-card";
 import { Reveal } from "@/components/shared/reveal";
 import { localized, useLocalized, useT } from "@/i18n";
 import { seo } from "@/lib/seo";
 
-export const Route = createFileRoute("/collections_/$id")({
-  loader: async ({ context: { queryClient }, params: { id } }) => {
+const COLLECTION_ID_PATTERN = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
+
+export const Route = createFileRoute("/collections_/$slug")({
+  loader: async ({ context: { queryClient }, params: { slug } }) => {
     try {
-      const collection = await queryClient.ensureQueryData(
-        collectionQueryOptions(id)
-      );
+      const collection = await queryClient
+        .ensureQueryData(collectionBySlugQueryOptions(slug))
+        .catch((error: unknown) => {
+          // Link cũ vẫn dùng UUID. Ưu tiên slug nếu nó trùng định dạng UUID.
+          if (
+            COLLECTION_ID_PATTERN.test(slug) &&
+            isAxiosError(error) &&
+            error.response?.status === 404
+          ) {
+            return queryClient.ensureQueryData(collectionQueryOptions(slug));
+          }
+          throw error;
+        });
       // bộ sưu tập đã tắt thì coi như không tồn tại
       if (!collection.isActive) {
         throw notFound();
+      }
+      if (collection.slug !== slug) {
+        throw redirect({
+          to: "/collections/$slug",
+          params: { slug: collection.slug },
+          search: true,
+          hash: true,
+          statusCode: 301,
+          replace: true,
+        });
       }
       // trả về để head() dựng title / description / ảnh chia sẻ
       return collection;
@@ -38,7 +68,7 @@ export const Route = createFileRoute("/collections_/$id")({
             collection.shortDescription,
             match.context.locale
           ),
-          path: `/collections/${collection.id}`,
+          path: `/collections/${encodeURIComponent(collection.slug)}`,
           image: collection.imgUrl,
         })
       : {},
@@ -48,8 +78,10 @@ export const Route = createFileRoute("/collections_/$id")({
 function CollectionDetailPage() {
   const t = useT();
   const l = useLocalized();
-  const { id } = Route.useParams();
-  const { data: collection } = useSuspenseQuery(collectionQueryOptions(id));
+  const { slug } = Route.useParams();
+  const { data: collection } = useSuspenseQuery(
+    collectionBySlugQueryOptions(slug)
+  );
 
   const products = useMemo(
     () =>

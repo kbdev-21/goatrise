@@ -50,7 +50,7 @@ export const Route = createFileRoute("/sitemap.xml")({
               if (collection.type === "COLLECTION") {
                 return [
                   {
-                    path: `/collections/${collection.id}`,
+                    path: `/collections/${encodeURIComponent(collection.slug)}`,
                     lastmod: toDate(collection.updatedAt),
                   },
                 ];

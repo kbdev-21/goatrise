@@ -22,7 +22,7 @@ import { Route as ProductsSlugRouteImport } from './routes/products_.$slug'
 import { Route as PoliciesWarrantyRouteImport } from './routes/policies_.warranty'
 import { Route as PoliciesReturnsRouteImport } from './routes/policies_.returns'
 import { Route as PoliciesPaymentRouteImport } from './routes/policies_.payment'
-import { Route as CollectionsIdRouteImport } from './routes/collections_.$id'
+import { Route as CollectionsSlugRouteImport } from './routes/collections_.$slug'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -89,9 +89,9 @@ const PoliciesPaymentRoute = PoliciesPaymentRouteImport.update({
   path: '/policies/payment',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CollectionsIdRoute = CollectionsIdRouteImport.update({
-  id: '/collections_/$id',
-  path: '/collections/$id',
+const CollectionsSlugRoute = CollectionsSlugRouteImport.update({
+  id: '/collections_/$slug',
+  path: '/collections/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -105,7 +105,7 @@ export interface FileRoutesByFullPath {
   '/products': typeof ProductsRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/collections/$id': typeof CollectionsIdRoute
+  '/collections/$slug': typeof CollectionsSlugRoute
   '/policies/payment': typeof PoliciesPaymentRoute
   '/policies/returns': typeof PoliciesReturnsRoute
   '/policies/warranty': typeof PoliciesWarrantyRoute
@@ -121,7 +121,7 @@ export interface FileRoutesByTo {
   '/products': typeof ProductsRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/collections/$id': typeof CollectionsIdRoute
+  '/collections/$slug': typeof CollectionsSlugRoute
   '/policies/payment': typeof PoliciesPaymentRoute
   '/policies/returns': typeof PoliciesReturnsRoute
   '/policies/warranty': typeof PoliciesWarrantyRoute
@@ -138,7 +138,7 @@ export interface FileRoutesById {
   '/products': typeof ProductsRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/collections_/$id': typeof CollectionsIdRoute
+  '/collections_/$slug': typeof CollectionsSlugRoute
   '/policies_/payment': typeof PoliciesPaymentRoute
   '/policies_/returns': typeof PoliciesReturnsRoute
   '/policies_/warranty': typeof PoliciesWarrantyRoute
@@ -156,7 +156,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/robots.txt'
     | '/sitemap.xml'
-    | '/collections/$id'
+    | '/collections/$slug'
     | '/policies/payment'
     | '/policies/returns'
     | '/policies/warranty'
@@ -172,7 +172,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/robots.txt'
     | '/sitemap.xml'
-    | '/collections/$id'
+    | '/collections/$slug'
     | '/policies/payment'
     | '/policies/returns'
     | '/policies/warranty'
@@ -188,7 +188,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/robots.txt'
     | '/sitemap.xml'
-    | '/collections_/$id'
+    | '/collections_/$slug'
     | '/policies_/payment'
     | '/policies_/returns'
     | '/policies_/warranty'
@@ -205,7 +205,7 @@ export interface RootRouteChildren {
   ProductsRoute: typeof ProductsRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  CollectionsIdRoute: typeof CollectionsIdRoute
+  CollectionsSlugRoute: typeof CollectionsSlugRoute
   PoliciesPaymentRoute: typeof PoliciesPaymentRoute
   PoliciesReturnsRoute: typeof PoliciesReturnsRoute
   PoliciesWarrantyRoute: typeof PoliciesWarrantyRoute
@@ -305,11 +305,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PoliciesPaymentRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/collections_/$id': {
-      id: '/collections_/$id'
-      path: '/collections/$id'
-      fullPath: '/collections/$id'
-      preLoaderRoute: typeof CollectionsIdRouteImport
+    '/collections_/$slug': {
+      id: '/collections_/$slug'
+      path: '/collections/$slug'
+      fullPath: '/collections/$slug'
+      preLoaderRoute: typeof CollectionsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -325,7 +325,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsRoute: ProductsRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  CollectionsIdRoute: CollectionsIdRoute,
+  CollectionsSlugRoute: CollectionsSlugRoute,
   PoliciesPaymentRoute: PoliciesPaymentRoute,
   PoliciesReturnsRoute: PoliciesReturnsRoute,
   PoliciesWarrantyRoute: PoliciesWarrantyRoute,

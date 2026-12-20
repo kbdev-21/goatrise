@@ -23,6 +23,7 @@ export function Hero({ collections }: { collections: Collection[] }) {
   const slides = collections.length
     ? collections.map((collection) => ({
         id: collection.id,
+        slug: collection.slug,
         title: l(collection.title),
         description: l(collection.shortDescription),
         image: collection.imgUrl ?? hero.image,
@@ -30,6 +31,7 @@ export function Hero({ collections }: { collections: Collection[] }) {
     : [
         {
           id: null,
+          slug: null,
           title: hero.title,
           description: t.home.hero.fallbackDescription,
           image: hero.image,
@@ -151,8 +153,8 @@ export function Hero({ collections }: { collections: Collection[] }) {
 
         <div className="mt-6 flex items-center justify-between gap-4">
           <Link
-            to={activeSlide.id ? "/collections/$id" : "/products"}
-            params={activeSlide.id ? { id: activeSlide.id } : undefined}
+            to={activeSlide.slug ? "/collections/$slug" : "/products"}
+            params={activeSlide.slug ? { slug: activeSlide.slug } : undefined}
             className="group inline-flex h-11 items-center gap-3 border border-white/45 px-7 text-[11px] font-bold tracking-[0.18em] uppercase transition-colors duration-300 hover:border-white hover:bg-white hover:text-black"
           >
             <RollText label={t.home.hero.cta} />
