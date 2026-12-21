@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import type { Collection } from "@/api/collection/api";
+import { CollectionImage } from "@/components/shared/collection-image";
 import { RollText } from "@/components/shared/roll-text";
 import { useReveal } from "@/hooks/use-reveal";
 import { useStackProgress } from "@/hooks/use-stack-progress";
@@ -81,14 +82,13 @@ function CollectionCard({
         params={{ slug: collection.slug }}
         className="stack-card group relative block size-full overflow-hidden bg-neutral-900 text-white"
       >
-        {collection.imgUrl ? (
-          <img
-            src={collection.imgUrl}
-            alt={title}
-            loading="lazy"
-            className="stack-media absolute inset-0 size-full object-cover"
-          />
-        ) : null}
+        <CollectionImage
+          imgUrl={collection.imgUrl}
+          portraitImgUrl={collection.portraitImgUrl}
+          alt={title}
+          loading="lazy"
+          className="stack-media absolute inset-0 size-full object-cover"
+        />
         <div aria-hidden className="stack-shade absolute inset-0 bg-black" />
 
         <div className="relative flex h-full flex-col justify-end p-5 lg:p-10">

@@ -27,6 +27,7 @@ export type CollectionBase = {
   title: { vi: string; en: string };
   shortDescription: { vi: string; en: string };
   imgUrl: string | null;
+  portraitImgUrl: string | null;
   isActive: boolean;
   isFeatured: boolean;
   displayPriority: number;

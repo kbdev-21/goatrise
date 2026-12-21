@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 import { hero } from "./placeholder-data";
 import type { Collection } from "@/api/collection/api";
+import { CollectionImage } from "@/components/shared/collection-image";
 import { RollText } from "@/components/shared/roll-text";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
 import { useLocalized, useT } from "@/i18n";
@@ -27,6 +28,7 @@ export function Hero({ collections }: { collections: Collection[] }) {
         title: l(collection.title),
         description: l(collection.shortDescription),
         image: collection.imgUrl ?? hero.image,
+        portraitImage: collection.portraitImgUrl,
       }))
     : [
         {
@@ -35,6 +37,7 @@ export function Hero({ collections }: { collections: Collection[] }) {
           title: hero.title,
           description: t.home.hero.fallbackDescription,
           image: hero.image,
+          portraitImage: null,
         },
       ];
   const activeIndex = Math.max(
@@ -43,6 +46,9 @@ export function Hero({ collections }: { collections: Collection[] }) {
   );
   const activeSlide = slides[activeIndex];
   const hasMultipleSlides = slides.length > 1;
+  const portraitMedia = hasMultipleSlides
+    ? "(width <= 100svh)"
+    : "(width <= max(100svh, 34rem))";
   const nextSlideId = slides[(activeIndex + 1) % slides.length].id;
 
   useEffect(() => {
@@ -118,9 +124,11 @@ export function Hero({ collections }: { collections: Collection[] }) {
         }}
       >
         {slides.map((slide, index) => (
-          <img
+          <CollectionImage
             key={slide.id ?? "fallback"}
-            src={slide.image}
+            imgUrl={slide.image}
+            portraitImgUrl={slide.portraitImage}
+            portraitMedia={portraitMedia}
             alt=""
             loading={index === 0 ? "eager" : "lazy"}
             fetchPriority={index === 0 ? "high" : "low"}

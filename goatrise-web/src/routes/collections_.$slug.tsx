@@ -13,6 +13,7 @@ import {
   collectionBySlugQueryOptions,
   collectionQueryOptions,
 } from "@/api/collection/query-hooks";
+import { CollectionImage } from "@/components/shared/collection-image";
 import { ProductCard } from "@/components/shared/product-card";
 import { Reveal } from "@/components/shared/reveal";
 import { localized, useLocalized, useT } from "@/i18n";
@@ -98,14 +99,14 @@ function CollectionDetailPage() {
         data-header-zone
         className="relative -mt-12 h-[70svh] min-h-[28rem] w-full overflow-hidden bg-black text-white md:-mt-14"
       >
-        {collection.imgUrl ? (
-          <img
-            src={collection.imgUrl}
-            alt=""
-            fetchPriority="high"
-            className="absolute inset-0 size-full object-cover"
-          />
-        ) : null}
+        <CollectionImage
+          imgUrl={collection.imgUrl}
+          portraitImgUrl={collection.portraitImgUrl}
+          portraitMedia="(width <= max(70svh, 28rem))"
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-0 size-full object-cover"
+        />
         {/* phủ tối từ dưới lên để chữ trắng luôn đọc được */}
         <div
           aria-hidden

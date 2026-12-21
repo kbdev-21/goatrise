@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 
 import { collectionsQueryOptions } from "@/api/collection/query-hooks";
 import type { Collection } from "@/api/collection/api";
+import { CollectionImage } from "@/components/shared/collection-image";
 import { RollText } from "@/components/shared/roll-text";
 import { useReveal } from "@/hooks/use-reveal";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
@@ -91,16 +92,16 @@ function CollectionRow({
         data-reveal={isHero ? undefined : ""}
         className="absolute inset-0"
       >
-        {collection.imgUrl ? (
-          <img
-            src={collection.imgUrl}
-            alt=""
-            loading={isHero ? "eager" : "lazy"}
-            fetchPriority={isHero ? "high" : undefined}
-            className="absolute inset-0 size-full scale-[1.14] object-cover transition-[scale] duration-700 ease-out group-hover:scale-[1.2]"
-            style={{ translate: "0 calc((var(--p, 0.5) - 0.5) * -8%)" }}
-          />
-        ) : null}
+        <CollectionImage
+          imgUrl={collection.imgUrl}
+          portraitImgUrl={collection.portraitImgUrl}
+          portraitMedia="(width < 40rem)"
+          alt=""
+          loading={isHero ? "eager" : "lazy"}
+          fetchPriority={isHero ? "high" : undefined}
+          className="absolute inset-0 size-full scale-[1.14] object-cover transition-[scale] duration-700 ease-out group-hover:scale-[1.2]"
+          style={{ translate: "0 calc((var(--p, 0.5) - 0.5) * -8%)" }}
+        />
       </div>
 
       <div

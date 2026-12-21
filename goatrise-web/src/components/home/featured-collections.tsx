@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 
 import { cn } from "@/lib/utils";
 import type { Collection } from "@/api/collection/api";
+import { CollectionImage } from "@/components/shared/collection-image";
 import { RollText } from "@/components/shared/roll-text";
 import { useReveal } from "@/hooks/use-reveal";
 import { useLocalized, useT } from "@/i18n";
@@ -46,14 +47,14 @@ export function FeaturedCollections({
               isSingle ? "aspect-[16/9]" : "aspect-[4/5]"
             )}
           >
-            {collection.imgUrl ? (
-              <img
-                src={collection.imgUrl}
-                alt={l(collection.title)}
-                loading="lazy"
-                className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            ) : null}
+            <CollectionImage
+              imgUrl={collection.imgUrl}
+              portraitImgUrl={isSingle ? null : collection.portraitImgUrl}
+              portraitMedia="all"
+              alt={l(collection.title)}
+              loading="lazy"
+              className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
             <div aria-hidden className="absolute inset-0 bg-black/25" />
 
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8 text-white">
