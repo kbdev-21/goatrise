@@ -76,6 +76,7 @@ export default function CollectionDetailPage() {
         vi: value.shortDescriptionVi.trim(),
       },
       imgUrl: imgUrl || null,
+      portraitImgUrl: value.portraitImgUrl.trim() || null,
       isActive: value.isActive,
       isFeatured: value.isFeatured,
       displayPriority: Number(value.displayPriority) || 0,
@@ -160,7 +161,7 @@ export default function CollectionDetailPage() {
       ) : (
         <CollectionInfoForm
           value={value}
-          onChange={setValue}
+          onChange={(update) => setValue((current) => current && update(current))}
           products={productsQuery.data ?? []}
           collections={collectionsQuery.data ?? []}
           currentCollectionId={id}
@@ -245,6 +246,7 @@ function collectionToFormValue(collection: Collection): CollectionInfoFormValue 
     shortDescriptionEn: collection.shortDescription.en,
     shortDescriptionVi: collection.shortDescription.vi,
     imgUrl: collection.imgUrl ?? "",
+    portraitImgUrl: collection.portraitImgUrl ?? "",
     displayPriority: String(collection.displayPriority),
     isActive: collection.isActive,
     isFeatured: collection.isFeatured,

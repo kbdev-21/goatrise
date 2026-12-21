@@ -43,6 +43,7 @@ export default function CreateCollectionPage() {
         vi: value.shortDescriptionVi.trim(),
       },
       imgUrl: imgUrl || undefined,
+      portraitImgUrl: value.portraitImgUrl.trim() || undefined,
       isActive: value.isActive,
       isFeatured: value.isFeatured,
       displayPriority: Number(value.displayPriority) || 0,

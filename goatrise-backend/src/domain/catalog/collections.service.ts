@@ -81,6 +81,7 @@ export async function createCollection(db: DbExec, actorId: string, createReq: C
       title: createReq.title,
       shortDescription: createReq.shortDescription,
       imgUrl: createReq.imgUrl ?? null,
+      portraitImgUrl: createReq.portraitImgUrl ?? null,
       isActive: createReq.isActive,
       isFeatured: createReq.isFeatured,
       displayPriority: createReq.displayPriority
@@ -134,6 +135,7 @@ export async function updateCollection(db: DbExec, actorId: string, collectionId
       title: updateReq.title,
       shortDescription: updateReq.shortDescription,
       imgUrl: updateReq.imgUrl,
+      portraitImgUrl: updateReq.portraitImgUrl,
       isActive: updateReq.isActive,
       isFeatured: updateReq.isFeatured,
       displayPriority: updateReq.displayPriority

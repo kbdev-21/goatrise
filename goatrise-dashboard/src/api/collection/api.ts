@@ -42,6 +42,7 @@ export type CollectionBase = {
   title: LanguageString;
   shortDescription: LanguageString;
   imgUrl: string | null;
+  portraitImgUrl: string | null;
   isActive: boolean;
   isFeatured: boolean;
   displayPriority: number;
@@ -69,6 +70,7 @@ export type CreateCollectionRequest = {
   title: LanguageString;
   shortDescription: LanguageString;
   imgUrl?: string;
+  portraitImgUrl?: string;
   isActive?: boolean;
   isFeatured?: boolean;
   displayPriority?: number;
@@ -82,6 +84,7 @@ export type UpdateCollectionRequest = {
   title?: LanguageString;
   shortDescription?: LanguageString;
   imgUrl?: string | null;
+  portraitImgUrl?: string | null;
   isActive?: boolean;
   isFeatured?: boolean;
   displayPriority?: number;

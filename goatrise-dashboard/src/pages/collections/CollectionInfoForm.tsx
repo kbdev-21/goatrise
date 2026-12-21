@@ -43,6 +43,7 @@ export type CollectionInfoFormValue = {
   shortDescriptionEn: string;
   shortDescriptionVi: string;
   imgUrl: string;
+  portraitImgUrl: string;
   displayPriority: string;
   isActive: boolean;
   isFeatured: boolean;
@@ -58,6 +59,7 @@ export const EMPTY_COLLECTION_INFO_FORM_VALUE: CollectionInfoFormValue = {
   shortDescriptionEn: "",
   shortDescriptionVi: "",
   imgUrl: "",
+  portraitImgUrl: "",
   displayPriority: "0",
   isActive: true,
   isFeatured: false,
@@ -72,12 +74,13 @@ export default function CollectionInfoForm({
   currentCollectionId,
 }: {
   value: CollectionInfoFormValue;
-  onChange: (value: CollectionInfoFormValue) => void;
+  onChange: (update: (current: CollectionInfoFormValue) => CollectionInfoFormValue) => void;
   products: Product[];
   collections: Collection[];
   currentCollectionId?: string;
 }) {
-  const set = (patch: Partial<CollectionInfoFormValue>) => onChange({ ...value, ...patch });
+  const set = (patch: Partial<CollectionInfoFormValue>) =>
+    onChange((current) => ({ ...current, ...patch }));
 
   const [productDialogOpen, setProductDialogOpen] = useState(false);
   const [shortDescLang, setShortDescLang] = useState<"en" | "vi">("vi");
@@ -208,13 +211,26 @@ export default function CollectionInfoForm({
             />
           </div>
 
-          <div className="flex flex-col gap-1.5">
-            <FieldLabel>Image</FieldLabel>
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap gap-x-8 gap-y-4">
+            <div className="flex flex-col gap-1.5" role="group" aria-label="Image">
+              <FieldLabel>Image</FieldLabel>
               {value.imgUrl ? (
                 <ImageThumbnail url={value.imgUrl} onRemove={() => set({ imgUrl: "" })} />
               ) : (
                 <ImageUploadButton onUpload={(url) => set({ imgUrl: url })} />
+              )}
+            </div>
+
+            <div className="flex flex-col gap-1.5" role="group" aria-label="Portrait Image">
+              <FieldLabel>Portrait Image</FieldLabel>
+              {value.portraitImgUrl ? (
+                <ImageThumbnail
+                  url={value.portraitImgUrl}
+                  alt="Portrait image"
+                  onRemove={() => set({ portraitImgUrl: "" })}
+                />
+              ) : (
+                <ImageUploadButton onUpload={(url) => set({ portraitImgUrl: url })} />
               )}
             </div>
           </div>

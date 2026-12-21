@@ -11,6 +11,7 @@ export const collections = pgTable.withRLS("collections", {
   title: jsonb("title").$type<LanguageString>().notNull(),
   shortDescription: jsonb("short_description").$type<LanguageString>().notNull(),
   imgUrl: text("img_url"),
+  portraitImgUrl: text("portrait_img_url"),
 
   isActive: boolean("is_active").notNull().default(true),
   isFeatured: boolean("is_featured").notNull().default(false),
