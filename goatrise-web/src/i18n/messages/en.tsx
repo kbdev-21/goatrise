@@ -306,6 +306,22 @@ export const en: Messages = {
     province: "Province / City",
     addressDetail: "Street address",
     paymentSection: "Payment method",
+    bankTransfer: {
+      label: "Bank transfer",
+      note: "You’ll make the transfer after placing your order.",
+      instructions:
+        "Scan the QR code in your banking app or enter the details below. Once you’ve transferred the money, confirm to finish.",
+      qrAlt: "VietQR code to pay for your order",
+      bank: "Bank",
+      accountNumber: "Account number",
+      accountName: "Account holder",
+      amount: "Amount",
+      reference: "Transfer reference",
+      confirm: "I’ve completed the transfer",
+      noTransferNeeded:
+        "Your order total is 0 VND. You can continue without making a transfer.",
+      continue: "Continue",
+    },
     noteSection: "Note",
     noteLabel: "Order note",
     notePlaceholder: "Preferred delivery time, delivery instructions…",

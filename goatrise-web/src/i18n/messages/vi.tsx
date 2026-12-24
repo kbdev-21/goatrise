@@ -302,6 +302,22 @@ export const vi = {
     province: "Tỉnh / Thành phố",
     addressDetail: "Địa chỉ chi tiết",
     paymentSection: "Phương thức thanh toán",
+    bankTransfer: {
+      label: "Chuyển khoản ngân hàng",
+      note: "Quét QR chuyển khoản sau khi nhấn Đặt hàng",
+      instructions:
+        "Quét mã QR bằng ứng dụng ngân hàng hoặc nhập thông tin bên dưới. Sau khi chuyển khoản, nhấn nút xác nhận để hoàn tất.",
+      qrAlt: "Mã VietQR thanh toán đơn hàng",
+      bank: "Ngân hàng",
+      accountNumber: "Số tài khoản",
+      accountName: "Chủ tài khoản",
+      amount: "Số tiền",
+      reference: "Nội dung",
+      confirm: "Tôi đã chuyển khoản thành công",
+      noTransferNeeded:
+        "Tổng đơn hàng là 0 ₫. Bạn có thể tiếp tục mà không cần chuyển khoản.",
+      continue: "Tiếp tục",
+    },
     noteSection: "Ghi chú",
     noteLabel: "Ghi chú cho đơn hàng",
     notePlaceholder: "Thời gian nhận hàng, hướng dẫn giao hàng…",

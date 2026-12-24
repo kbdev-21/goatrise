@@ -69,11 +69,17 @@ function ChargedInVndNote({ amount }: { amount: number }) {
   );
 }
 
-// nhãn lấy theo t.order.paymentMethod[method]
 const PAYMENT_METHODS: OrderPaymentMethod[] = [
   "COD",
-  // tạm thời chỉ hỗ trợ COD
+  "MANUAL_TRANSFER",
 ];
+
+const TRANSFER_BANK = {
+  code: "TCB",
+  name: "Techcombank",
+  accountNumber: "987689",
+  accountName: "CONG TY TNHH GOAT RISE",
+};
 
 function CheckoutPage() {
   const t = useT();
@@ -103,6 +109,7 @@ function CheckoutPage() {
   const [couponError, setCouponError] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [placedOrder, setPlacedOrder] = useState<Order | null>(null);
+  const [bankTransferAcknowledged, setBankTransferAcknowledged] = useState(false);
 
   const calculateMutation = useCalculateOrder();
   const placeMutation = usePlaceOrder();
@@ -181,12 +188,12 @@ function CheckoutPage() {
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setFormError(null);
 
     // ngoài VN không có nút đặt hàng, chặn thêm phòng trường hợp submit bằng Enter
-    if (!isSupportedCountry) {
+    if (!isSupportedCountry || placeMutation.isPending) {
       return;
     }
+    setFormError(null);
     if (orderLines.length === 0) {
       setFormError(t.checkout.errors.noAvailableLines);
       return;
@@ -258,6 +265,17 @@ function CheckoutPage() {
   }
 
   if (placedOrder) {
+    if (
+      placedOrder.paymentMethod === "MANUAL_TRANSFER" &&
+      !bankTransferAcknowledged
+    ) {
+      return (
+        <BankTransferScreen
+          order={placedOrder}
+          onConfirm={() => setBankTransferAcknowledged(true)}
+        />
+      );
+    }
     return <OrderPlacedScreen order={placedOrder} />;
   }
 
@@ -378,22 +396,46 @@ function CheckoutPage() {
           </Section>
 
           <Section title={t.checkout.paymentSection}>
-            <div className="flex flex-col">
-              {PAYMENT_METHODS.map((value, index) => (
-                <label
-                  key={value}
-                  className="flex cursor-pointer items-center gap-3 border border-border px-4 py-4 text-sm not-first:border-t-0 has-checked:bg-muted"
-                >
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value={value}
-                    defaultChecked={index === 0}
-                    className="size-3.5 accent-foreground"
-                  />
-                  {t.order.paymentMethod[value]}
-                </label>
-              ))}
+            <div
+              role="radiogroup"
+              aria-label={t.checkout.paymentSection}
+              className="flex flex-col"
+            >
+              {PAYMENT_METHODS.map((value) => {
+                const isBankTransfer = value === "MANUAL_TRANSFER";
+                const label = isBankTransfer
+                  ? t.checkout.bankTransfer.label
+                  : t.order.paymentMethod[value];
+                return (
+                  <label
+                    key={value}
+                    className="flex cursor-pointer items-center gap-3 border border-border px-4 py-4 text-sm not-first:border-t-0 has-checked:bg-muted"
+                  >
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value={value}
+                      defaultChecked={value === "COD"}
+                      aria-label={label}
+                      aria-describedby={
+                        isBankTransfer ? "bank-transfer-note" : undefined
+                      }
+                      className="size-3.5 shrink-0 accent-foreground"
+                    />
+                    <span>
+                      {label}
+                      {isBankTransfer && (
+                        <span
+                          id="bank-transfer-note"
+                          className="mt-1 block text-xs text-muted-foreground"
+                        >
+                          {t.checkout.bankTransfer.note}
+                        </span>
+                      )}
+                    </span>
+                  </label>
+                );
+              })}
             </div>
           </Section>
 
@@ -552,13 +594,79 @@ function CheckoutPage() {
   );
 }
 
+function BankTransferScreen({
+  order,
+  onConfirm,
+}: {
+  order: Order;
+  onConfirm: () => void;
+}) {
+  const { bankTransfer } = useT().checkout;
+  const requiresTransfer = order.totalAmount > 0;
+  const transferReference = `THANH TOAN DON HANG ${order.code}`;
+  const qrParams = new URLSearchParams({
+    amount: String(order.totalAmount),
+    addInfo: transferReference,
+    accountName: TRANSFER_BANK.accountName,
+  });
+  const qrUrl = `https://img.vietqr.io/image/${TRANSFER_BANK.code}-${TRANSFER_BANK.accountNumber}-compact2.svg?${qrParams}`;
+
+  return (
+    <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-5 px-6 py-10 text-center">
+      <h1
+        ref={(heading) => heading?.focus()}
+        tabIndex={-1}
+        className="text-xl font-bold tracking-tight uppercase"
+      >
+        {bankTransfer.label}
+      </h1>
+      <p className="text-sm text-muted-foreground">
+        {requiresTransfer
+          ? bankTransfer.instructions
+          : bankTransfer.noTransferNeeded}
+      </p>
+      {requiresTransfer && (
+        <div className="w-full border border-border">
+          <div className="bg-white px-4 py-3">
+            <img
+              src={qrUrl}
+              alt={bankTransfer.qrAlt}
+              referrerPolicy="no-referrer"
+              className="mx-auto w-full max-w-60"
+            />
+          </div>
+          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 border-t border-border p-4 text-left text-sm [&>dd]:text-right [&>dd]:font-medium [&>dt]:text-muted-foreground">
+            <dt>{bankTransfer.bank}</dt>
+            <dd>{TRANSFER_BANK.name}</dd>
+            <dt>{bankTransfer.accountNumber}</dt>
+            <dd>{TRANSFER_BANK.accountNumber}</dd>
+            <dt>{bankTransfer.accountName}</dt>
+            <dd>{TRANSFER_BANK.accountName}</dd>
+            <dt>{bankTransfer.amount}</dt>
+            <dd>{formatPriceIn(order.totalAmount, "vi")}</dd>
+            <dt>{bankTransfer.reference}</dt>
+            <dd className="wrap-break-word">{transferReference}</dd>
+          </dl>
+        </div>
+      )}
+      <Button type="button" className={submitClass} onClick={onConfirm}>
+        {requiresTransfer ? bankTransfer.confirm : bankTransfer.continue}
+      </Button>
+    </div>
+  );
+}
+
 function OrderPlacedScreen({ order }: { order: Order }) {
   const t = useT();
   const formatPrice = useFormatPrice();
 
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-6xl flex-col items-center justify-center gap-5 px-6 text-center">
-      <h1 className="text-xl font-bold tracking-widest uppercase">
+      <h1
+        ref={(heading) => heading?.focus()}
+        tabIndex={-1}
+        className="text-xl font-bold tracking-widest uppercase"
+      >
         {t.checkout.successTitle}
       </h1>
       <p className="text-sm text-muted-foreground">
