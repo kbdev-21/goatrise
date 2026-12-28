@@ -308,7 +308,6 @@
   .manifesto-word {
     display: inline-block;
     opacity: clamp(0.14, calc(var(--p, 1) * var(--n) - var(--i)), 1);
-    transition: opacity 0.2s linear;
   }
 
   /* Chồng thẻ trang /collections. Khối cha có --s (useStackProgress), mỗi thẻ có --i:

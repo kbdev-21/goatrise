@@ -192,15 +192,6 @@ export const en: Messages = {
       basketball: "GOAT RISE campaign featuring a basketball player dunking",
       labels: "GOAT RISE clothing labels bearing Made in Viet Nam",
     },
-    intro: (
-      <>
-        {
-          "GOAT RISE is a Vietnamese fashion brand founded in 2026. We stand for a simple mindset: "
-        }
-        <strong className="font-bold">real progress starts every day</strong>
-        {", and we want to share it through fashion."}
-      </>
-    ),
     founder: {
       role: "CEO & Founder",
       quote: "It's never over unless your mind says it's over.",
@@ -208,41 +199,48 @@ export const en: Messages = {
       cofounders:
         "The other co-founders, also known as Chuong De (Goat Barn), simply because we were all born in the Year of the Goat.",
     },
+    intro: (
+      <>
+        {
+          "GOAT RISE is a Vietnamese fashion brand, born in 2026 from something we truly believe: "
+        }
+        <strong className="font-bold">REAL IMPROVEMENTS START EVERYDAY</strong>
+        {
+          ". You might not notice a change today, but if you keep at it, you’ll go further than you think. We make clothes so we can share that spirit with you."
+        }
+      </>
+    ),
+    mission: {
+      title: "VISION & MISSION",
+      intro:
+        "For us, clothing is only the beginning of what GOAT RISE wants to do with you.",
+      visionLabel: "VISION",
+      vision:
+        "To be a brand that walks alongside people, and makes people want to keep moving forward in their own way.",
+      missionLabel: "MISSION",
+      mission:
+        "We want to inspire you to keep improving, through what we do, every product we make and a community that grows together.",
+      closing:
+        "One product can hardly change anyone’s life. But if every time you wear it, you remember you can still try a little harder, then we’ve done what we set out to do.",
+    },
     goat: {
       title: "SO WHO IS THE REAL GOAT?",
       paragraph: (
         <>
-          {"GOAT stands for "}
+          <strong className="font-bold">GOAT</strong>
+          {" stands for "}
           <strong className="font-bold">Greatest Of All Time</strong>
           {
-            ". But we see it a little differently. We aren't chasing the image of being the best. We're chasing a better version of who we were yesterday. The real GOAT isn't someone above you. It's the person who keeps showing up every day and getting a little better."
+            ", a title for the best. But to us, you don’t have to be better than everyone else. If you’re better today than you were yesterday, even by one small step, you’re already your own "
           }
+          <strong className="font-bold">GOAT</strong>.
         </>
       ),
     },
     rise: {
-      title: "SO HOW DO YOU BECOME A GOAT?",
-      lead: "It all comes down to RISE",
+      title: "HOW TO BECOME A GOAT?",
+      lead: "Our answer is right there in the GOAT RISE slogan:",
       tagline: "REAL IMPROVEMENTS START EVERYDAY",
-      paragraph:
-        "You only become your best self when you embrace the mindset that you must be better than yesterday's version of you. Not through one big moment, but through small choices repeated every day. You don't have to be the best. Just better than yesterday.",
-    },
-    mission: {
-      title: "OUR VISION AND MISSION",
-      intro:
-        "We hope GOAT RISE will be remembered as more than a fashion brand.",
-      visionLabel: "Vision",
-      vision: "a brand that makes people want to live better.",
-      missionLabel: "Mission",
-      mission:
-        "to inspire through action, products and community, starting in Vietnam and reaching the world.",
-      closing:
-        "One product won't change your life. But if every time you wear it, you're reminded that you can push a little further, then it has fulfilled its purpose.",
-    },
-    promise: {
-      title: "OUR PROMISE",
-      paragraph:
-        "We will always keep learning. Keep improving. Because the spirit of GOAT RISE has never been about becoming number one. It's about never stopping moving forward.",
     },
   },
 

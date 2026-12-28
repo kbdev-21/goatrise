@@ -184,17 +184,6 @@ export const vi = {
       basketball: "Hình ảnh GOAT RISE với vận động viên úp rổ bóng rổ",
       labels: "Nhãn áo GOAT RISE với dòng chữ Made in Viet Nam",
     },
-    intro: (
-      <>
-        {
-          "GOAT RISE là thương hiệu thời trang Việt Nam, thành lập năm 2026. Chúng tôi đại diện cho một mindset giản dị: "
-        }
-        <strong className="font-bold">
-          tiến bộ thật sự bắt đầu từ mỗi ngày
-        </strong>
-        {", và muốn lan toả nó qua thời trang."}
-      </>
-    ),
     founder: {
       role: "CEO & Founder",
       quote: "Sẽ không bao giờ là kết thúc trừ khi tâm trí mày bảo nó kết thúc",
@@ -202,41 +191,51 @@ export const vi = {
       cofounders:
         "Các co-founder khác hay còn gọi là Chuồng Dê: đơn giản vì cả đám đều tuổi con dê",
     },
+    intro: (
+      <>
+        {
+          "GOAT RISE là thương hiệu thời trang Việt Nam, ra đời năm 2026 từ một điều chúng tôi luôn tin: "
+        }
+        <strong className="font-bold">
+          tiến bộ thật sự đến từ những việc bạn làm mỗi ngày
+        </strong>
+        {
+          ". Có thể hôm nay bạn chưa thấy gì khác, nhưng cứ đều đặn như vậy, rồi bạn sẽ đi được xa hơn mình nghĩ. Chúng tôi làm thời trang để được chia sẻ tinh thần đó với bạn."
+        }
+      </>
+    ),
+    mission: {
+      title: "TẦM NHÌN VÀ SỨ MỆNH",
+      intro:
+        "Với chúng tôi, quần áo mới chỉ là khởi đầu cho những điều GOAT RISE muốn làm cùng bạn.",
+      visionLabel: "TẦM NHÌN",
+      vision:
+        "Trở thành thương hiệu đồng hành cùng mọi người, để ai cũng muốn tiến về phía trước theo cách của riêng họ.",
+      missionLabel: "SỨ MỆNH",
+      mission:
+        "Chúng tôi muốn truyền cảm hứng để bạn không ngừng tiến bộ, bằng chính những gì mình làm, qua từng sản phẩm và một cộng đồng cùng nhau đi lên.",
+      closing:
+        "Một sản phẩm khó có thể thay đổi cuộc đời ai. Nhưng nếu mỗi lần mặc nó, bạn nhớ rằng mình vẫn có thể cố thêm một chút, thì sứ mệnh của chúng tôi đã hoàn thành.",
+    },
     goat: {
       title: "VẬY AI MỚI THẬT SỰ LÀ GOAT?",
       paragraph: (
         <>
-          {"GOAT hay còn gọi là "}
+          <strong className="font-bold">GOAT</strong>
+          {" là viết tắt của "}
           <strong className="font-bold">Greatest Of All Time</strong>
           {
-            ". Nhưng chúng tôi muốn nhìn theo một cách khác. Chúng tôi không theo đuổi hình ảnh của người giỏi nhất. Chúng tôi theo đuổi phiên bản tốt hơn của chính mình hôm qua. GOAT thật sự không phải là ai đó đứng trên bạn, mà là người vẫn xuất hiện mỗi ngày và tốt hơn một chút."
+            ", danh hiệu cho người giỏi nhất. Nhưng với chúng tôi, bạn không cần phải giỏi hơn tất cả mọi người. Chỉ cần hôm nay bạn tiến bộ hơn hôm qua, dù chỉ là một bước nhỏ, thì bạn đã là "
           }
+          <strong className="font-bold">GOAT</strong>
+          {" của riêng mình rồi."}
         </>
       ),
     },
     rise: {
-      title: "VẬY LÀM THẾ NÀO ĐỂ TRỞ THÀNH GOAT?",
-      lead: "Tất cả nằm ở chữ RISE",
+      title: "LÀM THẾ NÀO ĐỂ TRỞ THÀNH GOAT?",
+      lead: "Câu trả lời của chúng tôi nằm ngay trong slogan của GOAT RISE:",
       tagline: "REAL IMPROVEMENTS START EVERYDAY",
-      paragraph:
-        "Bạn chỉ thật sự trở thành phiên bản tốt nhất khi mindset của bạn chấp nhận rằng mình phải tốt hơn version của ngày hôm qua. Không phải bằng một khoảnh khắc lớn, mà bằng những lựa chọn nhỏ được lặp lại mỗi ngày. Không cần là người giỏi nhất. Chỉ cần tốt hơn hôm qua",
-    },
-    mission: {
-      title: "TẦM NHÌN VÀ SỨ MỆNH",
-      intro:
-        "Chúng tôi mong GOAT RISE không chỉ được nhớ đến như một thương hiệu thời trang.",
-      visionLabel: "Tầm nhìn",
-      vision: "một thương hiệu khiến mọi người muốn sống tốt hơn.",
-      missionLabel: "Sứ mệnh",
-      mission:
-        "truyền cảm hứng bằng hành động, sản phẩm và cộng đồng, bắt đầu từ Việt Nam và vươn ra thế giới.",
-      closing:
-        "Một sản phẩm sẽ không thay đổi cuộc đời bạn. Nhưng nếu mỗi lần mặc nó, bạn lại nhớ rằng mình còn có thể cố gắng thêm một chút, thì sản phẩm ấy đã hoàn thành sứ mệnh của nó.",
-    },
-    promise: {
-      title: "LỜI HỨA CỦA CHÚNG TÔI",
-      paragraph:
-        "Chúng tôi sẽ luôn tiếp tục học hỏi. Tiếp tục cải thiện. Bởi vì tinh thần của GOAT RISE chưa bao giờ là trở thành số một. Mà là không bao giờ ngừng tiến lên.",
     },
   },
 

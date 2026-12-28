@@ -45,7 +45,7 @@ function AboutPage() {
       </header>
 
       <div className="mt-12 space-y-20 sm:mt-16 sm:space-y-28">
-        <div className="space-y-12 text-foreground/80 sm:space-y-16">
+        <div className="space-y-12 sm:space-y-16">
           <figure className="rise-fade">
             <img
               src={founderImg}
@@ -84,53 +84,6 @@ function AboutPage() {
 
         <section
           data-reveal
-          aria-labelledby="about-goat"
-          className={sectionClass}
-        >
-          <span
-            aria-hidden="true"
-            className="mx-auto block h-px w-10 bg-foreground/40"
-          />
-          <h2 id="about-goat" className={headingClass}>
-            {about.goat.title}
-          </h2>
-          <p className={bodyClass}>{about.goat.paragraph}</p>
-        </section>
-
-        <section
-          data-reveal
-          aria-labelledby="about-rise"
-          className={`@container ${sectionClass}`}
-        >
-          <h2 id="about-rise" className={headingClass}>
-            {about.rise.title}
-          </h2>
-          <p className="text-sm text-muted-foreground">{about.rise.lead}</p>
-          <p className="font-logo text-[min(5.5cqw,3rem)] leading-none font-semibold tracking-tight whitespace-nowrap">
-            {about.rise.tagline}
-          </p>
-          <div className="grid grid-cols-3 items-start gap-2 pt-2 sm:gap-4 sm:pt-4">
-            {[
-              { src: movementImg, alt: about.images.movement },
-              { src: tennisImg, alt: about.images.tennis },
-              { src: basketballImg, alt: about.images.basketball },
-            ].map(({ src, alt }, index) => (
-              <img
-                key={src}
-                src={src}
-                alt={alt}
-                width={720}
-                height={900}
-                loading="lazy"
-                className={`h-auto w-full ${index === 1 ? "mt-6 sm:mt-10" : ""}`}
-              />
-            ))}
-          </div>
-          <p className={bodyClass}>{about.rise.paragraph}</p>
-        </section>
-
-        <section
-          data-reveal
           aria-labelledby="about-mission"
           className={sectionClass}
         >
@@ -157,9 +110,51 @@ function AboutPage() {
 
         <section
           data-reveal
-          aria-labelledby="about-promise"
-          className="isolate"
+          aria-labelledby="about-goat"
+          className={sectionClass}
         >
+          <span
+            aria-hidden="true"
+            className="mx-auto block h-px w-10 bg-foreground/40"
+          />
+          <h2 id="about-goat" className={headingClass}>
+            {about.goat.title}
+          </h2>
+          <p className={bodyClass}>{about.goat.paragraph}</p>
+        </section>
+
+        <section
+          data-reveal
+          aria-labelledby="about-rise"
+          className={`@container ${sectionClass}`}
+        >
+          <h2 id="about-rise" className={headingClass}>
+            {about.rise.title}
+          </h2>
+          <p className="text-sm text-muted-foreground">{about.rise.lead}</p>
+          <p className="font-logo text-[min(5.5cqw,3rem)] leading-none tracking-tight whitespace-nowrap">
+            <strong className="font-semibold">{about.rise.tagline}</strong>
+          </p>
+          <div className="grid grid-cols-3 items-start gap-2 pt-2 sm:gap-4 sm:pt-4">
+            {[
+              { src: movementImg, alt: about.images.movement },
+              { src: tennisImg, alt: about.images.tennis },
+              { src: basketballImg, alt: about.images.basketball },
+            ].map(({ src, alt }, index) => (
+              <img
+                key={src}
+                src={src}
+                alt={alt}
+                width={720}
+                height={900}
+                loading="lazy"
+                className={`h-auto w-full ${index === 1 ? "mt-6 sm:mt-10" : ""}`}
+              />
+            ))}
+          </div>
+        </section>
+
+        <figure data-reveal>
           <img
             src={labelsImg}
             alt={about.images.labels}
@@ -168,15 +163,7 @@ function AboutPage() {
             loading="lazy"
             className="h-auto w-full"
           />
-          <div className="relative mx-4 -mt-6 border border-border bg-background px-5 py-9 sm:mx-12 sm:-mt-10 sm:px-10 sm:py-12">
-            <h2 id="about-promise" className={headingClass}>
-              {about.promise.title}
-            </h2>
-            <p className="mx-auto mt-6 max-w-xl text-base leading-[1.85] text-foreground/80">
-              {about.promise.paragraph}
-            </p>
-          </div>
-        </section>
+        </figure>
       </div>
     </article>
   );

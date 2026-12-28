@@ -9,10 +9,10 @@ export function BrandManifesto() {
   // mỗi từ một span để sáng dần lần lượt theo cuộn
   const words = t.home.brandIntro.manifesto.split(" ");
 
-  // chữ sáng dần theo tiến độ cuộn; tắt hiệu ứng thì sáng hết ngay
+  // 0.5 là lúc tâm section (cũng là tâm đoạn chữ) chạm giữa viewport.
   const textRef = useScrollProgress<HTMLElement>({
     start: 0.2,
-    end: 0.62,
+    end: 0.5,
     finishByPageEnd: true,
     reducedValue: 1,
   });
