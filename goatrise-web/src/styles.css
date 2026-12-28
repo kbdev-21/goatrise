@@ -360,6 +360,10 @@
     will-change: transform;
   }
 
+  .intro-scroll-hint {
+    animation: intro-scroll-hint 5s var(--ease-smooth) infinite;
+  }
+
   /* chữ câu chào trồi khỏi đáy mặt nạ khi tâm chữ trôi từ mép phải (d = 1) vào
      tới 88% màn hình */
   .intro-letter {
@@ -465,6 +469,19 @@
   }
 }
 
+@keyframes intro-scroll-hint {
+  0%,
+  72%,
+  100% {
+    opacity: 0;
+  }
+
+  8%,
+  62% {
+    opacity: 1;
+  }
+}
+
 @keyframes hero-open {
   from {
     clip-path: inset(22% 38% 22% 38%);
@@ -554,6 +571,10 @@
 
   .intro-curtain {
     display: none;
+  }
+
+  .intro-scroll-hint {
+    animation: none;
   }
 
   .intro-track,

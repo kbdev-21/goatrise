@@ -415,6 +415,7 @@ export const en: Messages = {
     intro: {
       ariaLabel: "Introducing GOAT RISE",
       greetingAriaLabel: "Hey Goat, ready to rise?",
+      scrollHint: "Scroll down",
       greeting: ["Hey", "Goat,", "Ready", "to", "Rise?"],
     },
     hero: {

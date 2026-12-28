@@ -413,6 +413,7 @@ export const vi = {
     intro: {
       ariaLabel: "Giới thiệu GOAT RISE",
       greetingAriaLabel: "Hey Goat, ready to rise?",
+      scrollHint: "Cuộn xuống",
       // mỗi phần tử là một từ trồi lên riêng trong màn mở đầu
       greeting: ["Hey", "Goat,", "Ready", "to", "Rise?"],
     },

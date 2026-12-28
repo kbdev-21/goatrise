@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { ArrowDown } from "lucide-react";
 
 import {
   BrandWordmark,
@@ -6,6 +8,8 @@ import {
 } from "@/components/shared/brand-wordmark";
 import { isIntroDone, useIntroScroll } from "@/hooks/use-intro-scroll";
 import { useT } from "@/i18n";
+
+const SCROLL_HINT_DELAY_MS = 5000;
 
 /**
  * Màn mở đầu trang chủ: khung được ghim full màn hình (nội dung header ẩn), cuộn
@@ -19,6 +23,38 @@ import { useT } from "@/i18n";
 export function IntroLeap({ children }: { children: ReactNode }) {
   const t = useT();
   const ref = useIntroScroll<HTMLDivElement>();
+  const [showScrollHint, setShowScrollHint] = useState(false);
+
+  useEffect(() => {
+    if (isIntroDone()) return;
+
+    let atStart = false;
+    let hintTimer = 0;
+
+    const syncScrollHint = () => {
+      const isAtStart = window.scrollY <= 0 && !isIntroDone();
+      if (isAtStart === atStart) return;
+      atStart = isAtStart;
+
+      if (atStart) {
+        hintTimer = window.setTimeout(() => {
+          hintTimer = 0;
+          setShowScrollHint(window.scrollY <= 0 && !isIntroDone());
+        }, SCROLL_HINT_DELAY_MS);
+      } else {
+        window.clearTimeout(hintTimer);
+        setShowScrollHint(false);
+      }
+    };
+
+    syncScrollHint();
+    window.addEventListener("scroll", syncScrollHint, { passive: true });
+
+    return () => {
+      window.clearTimeout(hintTimer);
+      window.removeEventListener("scroll", syncScrollHint);
+    };
+  }, []);
 
   return (
     <div
@@ -58,6 +94,18 @@ export function IntroLeap({ children }: { children: ReactNode }) {
             aria-hidden
             className="intro-goat pointer-events-none absolute top-1/2 left-1/2 size-(--goat) max-w-none mix-blend-difference invert"
           />
+
+          <div
+            role="status"
+            className="absolute inset-x-0 bottom-[max(2rem,env(safe-area-inset-bottom))]"
+          >
+            {showScrollHint && (
+              <p className="intro-scroll-hint flex flex-col items-center gap-1 text-center text-[11px] font-semibold tracking-wide text-white uppercase sm:text-xs">
+                {t.home.intro.scrollHint}
+                <ArrowDown aria-hidden className="size-4" />
+              </p>
+            )}
+          </div>
         </section>
 
         {/* Hero nằm sẵn dưới màn đen (z-index âm trong khung dính) */}
