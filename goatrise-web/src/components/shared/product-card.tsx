@@ -19,6 +19,9 @@ export function ProductCard({
   const mainImage = thumbnails[0] ?? images[0];
   const hoverImage =
     thumbnails.length === 0 ? images[1] : thumbnails[1] ?? images[0];
+  const activeItems = product.items.filter((item) => item.isActive);
+  const isSoldOut =
+    activeItems.length > 0 && activeItems.every((item) => item.stock <= 0);
 
   const price = product.displayPrice ?? product.items[0]?.price ?? null;
   const colors = [
@@ -60,6 +63,11 @@ export function ProductCard({
           <div className="flex size-full items-center justify-center text-xs text-muted-foreground">
             {t.common.noImage}
           </div>
+        )}
+        {isSoldOut && (
+          <span className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-white/20 bg-black/55 px-3 py-1.5 text-[10px] font-bold tracking-[0.1em] text-white uppercase backdrop-blur-sm">
+            {t.product.outOfStock}
+          </span>
         )}
       </div>
 

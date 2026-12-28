@@ -360,8 +360,8 @@
     will-change: transform;
   }
 
-  .intro-scroll-hint {
-    animation: intro-scroll-hint 5s var(--ease-smooth) infinite;
+  .intro-scroll-arrow {
+    animation: intro-scroll-nudge 3s ease-in-out infinite;
   }
 
   /* chữ câu chào trồi khỏi đáy mặt nạ khi tâm chữ trôi từ mép phải (d = 1) vào
@@ -469,16 +469,19 @@
   }
 }
 
-@keyframes intro-scroll-hint {
+@keyframes intro-scroll-nudge {
   0%,
-  72%,
+  8%,
+  36%,
+  48%,
+  76%,
   100% {
-    opacity: 0;
+    transform: translateY(0);
   }
 
-  8%,
+  22%,
   62% {
-    opacity: 1;
+    transform: translateY(4px);
   }
 }
 
@@ -573,7 +576,7 @@
     display: none;
   }
 
-  .intro-scroll-hint {
+  .intro-scroll-arrow {
     animation: none;
   }
 
