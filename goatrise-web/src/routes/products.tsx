@@ -608,7 +608,7 @@ function ProductsPage() {
   );
 }
 
-// một mục trên thanh danh mục cấp 1: chữ lớn, viết thường
+// một mục trên thanh danh mục cấp 1: chữ lớn, viết hoa
 function CategoryLink({
   label,
   slug,
@@ -628,7 +628,7 @@ function CategoryLink({
       resetScroll={false}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "font-logo text-[clamp(1rem,1.2vw,1.125rem)] leading-none font-semibold tracking-[-0.01em] transition-opacity duration-300 hover:opacity-100",
+        "font-logo text-[clamp(1rem,1.2vw,1.125rem)] leading-none font-semibold tracking-[-0.01em] uppercase transition-opacity duration-300 hover:opacity-100",
         !active && "opacity-40"
       )}
     >

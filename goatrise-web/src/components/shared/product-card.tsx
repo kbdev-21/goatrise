@@ -24,6 +24,8 @@ export function ProductCard({
     activeItems.length > 0 && activeItems.every((item) => item.stock <= 0);
 
   const price = product.displayPrice ?? product.items[0]?.price ?? null;
+  const hasDiscount =
+    product.comparePrice !== null && price !== null && product.comparePrice > price;
   const colors = [
     ...new Set(
       [...product.items]
@@ -75,9 +77,16 @@ export function ProductCard({
         <h3 className="truncate text-[13px] font-bold tracking-[0.04em] uppercase opacity-80 transition-opacity duration-300 group-hover:opacity-100">
           {l(product.title)}
         </h3>
-        <p className="text-sm text-muted-foreground">
-          {price === null ? t.common.contactForPrice : formatPrice(price)}
-        </p>
+        <div className="flex items-baseline gap-2 text-sm">
+          <span className={price === null ? "text-muted-foreground" : undefined}>
+            {price === null ? t.common.contactForPrice : formatPrice(price)}
+          </span>
+          {hasDiscount ? (
+            <span className="text-xs text-muted-foreground line-through">
+              {formatPrice(product.comparePrice!)}
+            </span>
+          ) : null}
+        </div>
         {colors.length > 0 ? (
           <div className="flex items-center gap-1.5 pt-0.5">
             {colors.map((color) => (
