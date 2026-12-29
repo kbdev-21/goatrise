@@ -4,6 +4,7 @@ import { requiredRolesMiddleware } from "../middlewares/required-roles.middlewar
 import type { ContextVariables } from "../../core/types.js";
 import { db } from "../../db/db.js";
 import { calculateOrder } from "../../domain/orders/order-calculation.service.js";
+import { sendOrderPlacedEmail } from "../../domain/orders/order-email.service.js";
 import { calculateOrderUpdate, createOrder, findOrders, findOrdersByUserEmail, getOrderById, placeOrder, updateOrder } from "../../domain/orders/orders.service.js";
 import { zValidator } from "@hono/zod-validator";
 import { CalculateOrderRequestSchema, CreateOrderRequestSchema, FindMyOrdersQuerySchema, FindOrdersQuerySchema, PlaceOrderRequestSchema, UpdateOrderRequestSchema } from "../../domain/orders/validators.js";
@@ -71,6 +72,10 @@ ordersRouter.post("/api/orders/place",
     const placeReq = c.req.valid("json");
 
     const newOrder = await placeOrder(db, placeReq);
+    void sendOrderPlacedEmail(newOrder).catch((error: unknown) => {
+      const code = error instanceof Error && "code" in error ? error.code : undefined;
+      console.error("Failed to send order placement email", { orderId: newOrder.id, code });
+    });
 
     return c.json(newOrder, 201);
   }
